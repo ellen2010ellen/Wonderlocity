@@ -66,10 +66,10 @@ def rx_page(c):
     graph=[breadcrumb_schema(crumbs_l),article_node(c["h1"],c["desc"],url),fsch]
     page(slug+"/index.html", c["title"], c["desc"], url, _CF_CSS+_CF_EXTRA_CSS+_MX_CSS+h, {"@context":"https://schema.org","@graph":graph})
 
-_RX_SERIES = [("Icon of the Seas from Miami","/cruises/icon-of-the-seas-from-miami/"),("Star of the Seas from Port Canaveral","/cruises/star-of-the-seas-from-port-canaveral/"),("Thrill Island and Surfside guide","/cruises/royal-caribbean-thrill-island-surfside-guide/")]
+_RX_SERIES = [("Icon of the Seas from Miami","/cruises/icon-of-the-seas-from-miami/"),("Star of the Seas from Port Canaveral","/cruises/star-of-the-seas-from-port-canaveral/"),("Thrill Island and Surfside guide","/cruises/royal-caribbean-thrill-island-surfside-guide/"),("Perfect Day at CocoCay guide","/cruises/perfect-day-at-cococay-guide/"),("Utopia of the Seas from Port Canaveral","/cruises/utopia-of-the-seas-from-port-canaveral/"),("Utopia of the Seas restaurants and bars","/cruises/utopia-of-the-seas-restaurants-and-bars/"),("Royal Caribbean Alaska cruises 2027","/cruises/royal-caribbean-alaska-cruises-2027/")]
 def _rrel(slug, extra):
     me = "/"+slug+"/"
-    return [x for x in _RX_SERIES if x[1] != me] + extra
+    return [x for x in _RX_SERIES if x[1] != me][:5] + extra[:3]
 _RX_EXTRA = [("MSC World America from Miami","/cruises/msc-world-america-from-miami/"),("Cruises from Miami","/cruises/cruises-from-miami/"),("Port Canaveral vs Miami","/cruises/port-canaveral-vs-miami/"),("Family cruise packing list","/essentials/family-cruise-packing-list/")]
 
 # =====================================================================

@@ -1973,6 +1973,7 @@ cf_page(dict(
 # ===== MSC feature articles (added Dec 2026) =====
 exec(compile(open(os.path.join(ROOT,'msc_articles.py'),encoding='utf-8').read(),'msc_articles.py','exec'))
 exec(compile(open(os.path.join(ROOT,'rci_articles.py'),encoding='utf-8').read(),'rci_articles.py','exec'))
+exec(compile(open(os.path.join(ROOT,'rci2_articles.py'),encoding='utf-8').read(),'rci2_articles.py','exec'))
 
 # ===== Family hub + homepage story feed (added Nov 2026) =====
 import glob as _g2, re as _r2, html as _h2
@@ -1988,6 +1989,10 @@ FEED_META = {
  "cruises/icon-of-the-seas-from-miami":("Cruises","cruises family"),
  "cruises/star-of-the-seas-from-port-canaveral":("Cruises","cruises family"),
  "cruises/royal-caribbean-thrill-island-surfside-guide":("Cruises","cruises family"),
+ "cruises/perfect-day-at-cococay-guide":("Cruises","cruises family"),
+ "cruises/utopia-of-the-seas-from-port-canaveral":("Cruises","cruises family"),
+ "cruises/utopia-of-the-seas-restaurants-and-bars":("Cruises","cruises family"),
+ "cruises/royal-caribbean-alaska-cruises-2027":("Cruises","cruises"),
  "cruises/carnival-mardi-gras-from-port-canaveral":("Cruises","cruises family"),
  "cruises/carnival-celebration-from-miami":("Cruises","cruises family"),
  "cruises/carnival-horizon-from-miami":("Cruises","cruises family"),
@@ -2026,7 +2031,7 @@ FEED_META = {
  "destinations/punta-cana":("Destination","beach family"),
  "destinations/orlando":("Destination","family"),
 }
-FEED_ORDER = ["cruises/icon-of-the-seas-from-miami","cruises/msc-world-america-from-miami","cruises/star-of-the-seas-from-port-canaveral","cruises/msc-seashore-from-port-canaveral","cruises/carnival-celebration-from-miami","cruises/msc-seaside-from-miami","cruises/carnival-horizon-from-miami","cruises/msc-yacht-club-guide","cruises/msc-world-america-cabins-and-suites","cruises/msc-world-america-dining-and-kids","cruises/msc-seashore-restaurants-bars-nightlife","cruises/carnival-mardi-gras-from-port-canaveral","cruises/cruises-from-orlando-port-canaveral","cruises/cruises-from-miami","cruises/port-canaveral-vs-miami","cruises/best-cruises-from-florida-for-families","cruises/disney-cruise-from-port-canaveral","guides/orlando-with-kids-without-theme-parks","guides/best-beaches-near-orlando-for-families",
+FEED_ORDER = ["cruises/perfect-day-at-cococay-guide","cruises/icon-of-the-seas-from-miami","cruises/utopia-of-the-seas-from-port-canaveral","cruises/royal-caribbean-alaska-cruises-2027","cruises/msc-world-america-from-miami","cruises/star-of-the-seas-from-port-canaveral","cruises/msc-seashore-from-port-canaveral","cruises/carnival-celebration-from-miami","cruises/msc-seaside-from-miami","cruises/carnival-horizon-from-miami","cruises/msc-yacht-club-guide","cruises/msc-world-america-cabins-and-suites","cruises/msc-world-america-dining-and-kids","cruises/msc-seashore-restaurants-bars-nightlife","cruises/carnival-mardi-gras-from-port-canaveral","cruises/cruises-from-orlando-port-canaveral","cruises/cruises-from-miami","cruises/port-canaveral-vs-miami","cruises/best-cruises-from-florida-for-families","cruises/disney-cruise-from-port-canaveral","guides/orlando-with-kids-without-theme-parks","guides/best-beaches-near-orlando-for-families",
  "guides/things-to-do-with-kids-virginia-beach","cruises/carnival-from-norfolk-with-kids","essentials/family-cruise-packing-list","guides/road-trip-virginia-beach-to-orlando-with-kids","guides/disney-vs-universal-kids-6-12",
  "cruises/carnival-cruise-line-review","guides/disney-or-universal-toddlers","guides/caribbean-family-resorts",
  "cruises/carnival-caribbean-itineraries","guides/williamsburg-weekend","guides/italy-10-day-itinerary","guides/orlando-on-a-budget",
