@@ -191,6 +191,7 @@ def page(path, title, desc, canonical, body, schema):
     if schema:
         schema_tag = '<script type="application/ld+json">' + json.dumps(schema, separators=(',',':')) + '</script>'
     html = ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+        '<meta name="google-site-verification" content="6oYB1Qeur1OymR2hJIRny9Epsa1kVrJRuJUwttjVbd8" />'
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
         "<title>" + title + "</title>"
         "<meta name=\"description\" content=\"" + desc + "\">"
