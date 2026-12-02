@@ -19,7 +19,7 @@ def _pick(pred):
 
 _ROY = ("icon-of-the-seas","star-of-the-seas","utopia-of-the-seas","cococay","royal-caribbean")
 def _is_msc(k): return k.startswith("cruises/msc-")
-def _is_roy(k): return k.startswith("cruises/") and any(x in k for x in _ROY)
+def _is_roy(k): return k.startswith("cruises/") and not k.startswith("cruises/celebrity") and any(x in k for x in _ROY)
 def _is_cel(k): return k.startswith("cruises/celebrity-")
 def _is_car(k): return k.startswith("cruises/carnival-")
 def _is_bah(k): return k in ("cruises/perfect-day-at-cococay-guide","cruises/utopia-of-the-seas-from-port-canaveral","cruises/utopia-of-the-seas-restaurants-and-bars","cruises/star-of-the-seas-from-port-canaveral","cruises/msc-seashore-from-port-canaveral","cruises/msc-seashore-restaurants-bars-nightlife","cruises/royal-caribbean-thrill-island-surfside-guide")
@@ -78,3 +78,26 @@ _hub("cruises/celebrity/index.html",_cr+[("Celebrity",None)],"Celebrity Cruises"
  "Celebrity Cruises: Celebrity Edge, Alaska 2027, Dining | Wonderlocity","Celebrity Cruises guides: Celebrity Edge, how Celebrity compares with Royal Caribbean and Carnival, dining, Alaska 2027 and Australia.",
  "Celebrity is the calmer, more upscale choice. Start with the Celebrity Edge ship guide, then see where she sails in 2027.",
  _pick(_is_cel),_CRUISE_NAV,"/cruises/celebrity/")
+
+# ---- "Choose your line / destination" tiles on the main Cruises and Destinations pages ----
+def _tiles(items):
+    o='<section class="section" style="padding-bottom:0"><div class="wrap">'+_HUB_CSS+'<style>.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.tile{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;color:#fff;background-size:cover;background-position:center}.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,28,.05),rgba(20,30,28,.72))}.tile span{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}.tile b{display:block;font-family:Fraunces,serif;font-size:22px;font-weight:500}.tile small{font-size:13.5px;opacity:.9}@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.tile b{font-size:18px}}</style>'
+    o+='<h2 style="margin-bottom:18px">Choose where to start</h2><div class="tiles">'
+    for name,url,hero,cnt in items:
+        im=hero if hero.startswith("/") else img_url(hero,800,600)
+        o+='<a class="tile" href="'+url+'" style="background-image:url(\''+im+'\')"><span><b>'+name+'</b><small>'+str(cnt)+(' article' if cnt==1 else ' articles')+'</small></span></a>'
+    return o+'</div></div></section>'
+def _inject(path, html):
+    p=os.path.join(ROOT,path); t=open(p,encoding='utf-8').read()
+    i=t.index('</section>',t.index('class="phero"'))+len('</section>')
+    open(p,'w',encoding='utf-8').write(t[:i]+html+t[i:])
+_n=lambda f: len(_pick(f))
+_inject("cruises/index.html",_tiles([
+ ("MSC Cruises","/cruises/msc/",_heroof("cruises/msc-world-america-from-miami","wl-msc"),_n(_is_msc)),
+ ("Royal Caribbean","/cruises/royal-caribbean/",_heroof("cruises/icon-of-the-seas-from-miami","wl-rci"),_n(_is_roy)),
+ ("Carnival","/cruises/carnival/",_heroof("cruises/carnival-celebration-from-miami","wl-carnival"),_n(_is_car)),
+ ("Celebrity","/cruises/celebrity/",_heroof("cruises/celebrity-edge-alaska-2027-from-seattle","wl-celebrity"),_n(_is_cel))]))
+_inject("destinations/index.html",_tiles([
+ ("Caribbean","/destinations/caribbean/","wl-caribbean",_n(lambda k:k.startswith("cruises/") and not _is_alaska(k) and "disney" not in k and not _is_cel(k))),
+ ("Bahamas","/destinations/bahamas/",_heroof("cruises/perfect-day-at-cococay-guide","wl-bahamas"),_n(_is_bah)),
+ ("Alaska","/destinations/alaska/",_heroof("cruises/royal-caribbean-alaska-cruises-2027","wl-alaska"),_n(_is_alaska))]))

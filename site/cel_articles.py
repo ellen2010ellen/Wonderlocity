@@ -45,6 +45,8 @@ _c1 = (
  + cf("ed-spa","A white spiral staircase with a tall hanging chandelier of gold discs on Celebrity Edge","The chandelier staircase.")
  + '<h2>Where Edge sails</h2>'
  '<p>Edge is in Australia and New Zealand through early 2027, then repositions through Honolulu and Vancouver to Seattle. From May to September 2027 she sails seven-night Alaska cruises, and in October 2027 she returns to Sydney. Read the two regional guides: <a href="/cruises/celebrity-edge-alaska-2027-from-seattle/">Celebrity Edge in Alaska</a> and <a href="/cruises/celebrity-edge-australia-new-zealand/">Celebrity Edge in Australia and New Zealand</a>.</p>'
+ '<h2>Her newer sister ship</h2>'
+ '<p>Celebrity Xcel is the newest and largest ship in the Edge Series and sails Caribbean cruises from Miami in winter. See the <a href="/cruises/celebrity-xcel-ship-guide/">Celebrity Xcel ship guide</a>.</p>'
  '<h2>Who should book Celebrity Edge</h2>'
  '<p>Edge fits couples, friends and adult travelers who like good food, design and a calmer ship. Families can sail, and Celebrity has a Camp at Sea program for ages 3 to 12, but the ship is not built around slides and kids\' attractions the way Royal Caribbean is. Not sure which line fits you? Read <a href="/cruises/celebrity-vs-royal-caribbean-and-carnival/">Celebrity vs Royal Caribbean and Carnival</a>.</p>'
  + _CX_NOTE)
