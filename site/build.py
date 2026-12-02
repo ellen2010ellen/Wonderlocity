@@ -193,6 +193,7 @@ def page(path, title, desc, canonical, body, schema):
     html = ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
         '<meta name="google-site-verification" content="6oYB1Qeur1OymR2hJIRny9Epsa1kVrJRuJUwttjVbd8" />'
         '<meta name="p:domain_verify" content="83a82c8b4e14b6a733c1ec66b7509cf9"/>'
+        '<script async src="https://www.googletagmanager.com/gtag/js?id=G-9E9S1ZR477"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9E9S1ZR477");</script>'
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
         "<title>" + title + "</title>"
         "<meta name=\"description\" content=\"" + desc + "\">"
@@ -431,7 +432,7 @@ disclosure_body = ('<p class="answer">Wonderlocity earns money through affiliate
 simple_page("disclosure","Affiliate Disclosure | Wonderlocity","How Wonderlocity earns through affiliate links and travel commissions, at no extra cost to you. Our FTC affiliate disclosure.","Affiliate disclosure","wl-disc-hero",disclosure_body)
 
 privacy_body = ('<p class="answer">We collect only what we need to plan your trip and run this site, and we never sell your data.</p>'
- '<div class="prose"><p>This is a starting privacy policy and will be finalized before launch. Wonderlocity collects the details you submit through the contact and newsletter forms, such as your name, email, and trip preferences, to respond to you and send updates you asked for. We use basic analytics to understand which guides are useful. We do not sell your personal information. You can unsubscribe or request deletion at any time by contacting us.</p></div>')
+ '<div class="prose"><p>This is a starting privacy policy and will be finalized before launch. Wonderlocity collects the details you submit through the contact and newsletter forms, such as your name, email, and trip preferences, to respond to you and send updates you asked for. We use Google Analytics, which uses cookies, to understand which guides are useful and how visitors find the site. It reports aggregated usage and does not tell us who you are. We do not sell your personal information. You can unsubscribe or request deletion at any time by contacting us.</p></div>')
 simple_page("privacy","Privacy Policy | Wonderlocity","How Wonderlocity collects and uses your information. We never sell your data.","Privacy policy","wl-priv-hero",privacy_body)
 
 terms_body = ('<p class="answer">Wonderlocity provides travel information and advisory services, and the prices shown are estimates for planning.</p>'
