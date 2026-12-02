@@ -182,7 +182,7 @@ FOOTER = """<footer class="site"><div class="wrap">
 </div>
 <div class="legal"><span>&copy; 2026 Wonderlocity. All rights reserved.</span><span><a href="/disclosure/">Affiliate disclosure</a> &nbsp; <a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a></span></div>
 </div></footer>
-<script>(function(){var b=document.getElementById('burger'),m=document.getElementById('menu');if(b)b.addEventListener('click',function(){m.classList.toggle('open');});[].slice.call(document.querySelectorAll('.has-sub>.caret')).forEach(function(c){c.addEventListener('click',function(){var li=c.parentNode;var o=li.classList.toggle('sub-open');c.setAttribute('aria-expanded',o?'true':'false');});});})();</script>"""
+<script>(function(){var b=document.getElementById('burger'),m=document.getElementById('menu');if(b)b.addEventListener('click',function(){m.classList.toggle('open');});[].slice.call(document.querySelectorAll('.has-sub')).forEach(function(li){var c=li.querySelector('.caret'),a=li.querySelector('a');function tg(e){e.preventDefault();var o=li.classList.toggle('sub-open');c.setAttribute('aria-expanded',o?'true':'false');}c.addEventListener('click',tg);a.addEventListener('click',function(e){if(window.innerWidth<=860)tg(e);});});})();</script>"""
 
 JS_NONE = ""
 
