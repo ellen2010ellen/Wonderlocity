@@ -24,10 +24,12 @@ def _is_cel(k): return k.startswith("cruises/celebrity-")
 def _is_car(k): return k.startswith("cruises/carnival-")
 def _is_bah(k): return k in ("cruises/perfect-day-at-cococay-guide","cruises/utopia-of-the-seas-from-port-canaveral","cruises/utopia-of-the-seas-restaurants-and-bars","cruises/star-of-the-seas-from-port-canaveral","cruises/msc-seashore-from-port-canaveral","cruises/msc-seashore-restaurants-bars-nightlife","cruises/royal-caribbean-thrill-island-surfside-guide")
 def _is_alaska(k): return "alaska" in k
+_MEX = ("guides/where-to-go-in-mexico-first-time","guides/cancun-vs-playa-del-carmen-vs-tulum","guides/best-time-to-visit-cancun-riviera-maya","guides/best-beaches-in-mexico","guides/cancun-travel-cost")
+def _is_mex(k): return k in _MEX
 def _is_carib(k): return k.startswith("cruises/") and not _is_alaska(k) and not k.endswith("disney-cruise-from-port-canaveral") and k not in ("cruises/port-canaveral-vs-miami",) or k=="cruises/port-canaveral-vs-miami"
 
 _CRUISE_NAV = [("All cruises","/cruises/"),("MSC","/cruises/msc/"),("Royal Caribbean","/cruises/royal-caribbean/"),("Carnival","/cruises/carnival/"),("Celebrity","/cruises/celebrity/")]
-_DEST_NAV = [("All destinations","/destinations/"),("Caribbean","/destinations/caribbean/"),("Bahamas","/destinations/bahamas/"),("Alaska","/destinations/alaska/"),("Maldives","/destinations/maldives/"),("Orlando","/destinations/orlando/"),("Punta Cana","/destinations/punta-cana/")]
+_DEST_NAV = [("All destinations","/destinations/"),("Caribbean","/destinations/caribbean/"),("Bahamas","/destinations/bahamas/"),("Alaska","/destinations/alaska/"),("Mexico","/destinations/mexico/"),("Maldives","/destinations/maldives/"),("Orlando","/destinations/orlando/"),("Punta Cana","/destinations/punta-cana/")]
 
 def _hub(path, crumb_items, h1, hero, title, desc, intro, arts, nav, here):
     hero_img = hero if hero.startswith("/") else img_url(hero,1920,900)
@@ -74,6 +76,10 @@ _hub("destinations/alaska/index.html",_de+[("Alaska",None)],"Alaska",_heroof("cr
  "Alaska Cruises 2027: Ships, Ports, Glaciers | Wonderlocity","Alaska cruise guides for 2027: ships, ports, Hubbard Glacier and what it costs.",
  "Alaska is a different kind of cruise: glaciers, wildlife and small ports. Start with the 2027 Royal Caribbean overview.",
  _pick(_is_alaska),_DEST_NAV,"/destinations/alaska/")
+_hub("destinations/mexico/index.html",_de+[("Mexico",None)],"Mexico","mx-playa",
+ "Mexico Travel Guides: Cancun, Riviera Maya, Tulum, Los Cabos | Wonderlocity","Mexico travel guides: where to go for the first time, Cancun vs Playa del Carmen vs Tulum, best time to visit and the best beaches.",
+ "Mexico has several very different coasts. Start with where to go for the first time, then compare Cancun, Playa del Carmen and Tulum, check the best months and pick a beach.",
+ _pick(_is_mex),_DEST_NAV,"/destinations/mexico/")
 _hub("cruises/celebrity/index.html",_cr+[("Celebrity",None)],"Celebrity Cruises",_heroof("cruises/celebrity-edge-alaska-2027-from-seattle","wl-celebrity"),
  "Celebrity Cruises: Celebrity Edge, Alaska 2027, Dining | Wonderlocity","Celebrity Cruises guides: Celebrity Edge, how Celebrity compares with Royal Caribbean and Carnival, dining, Alaska 2027 and Australia.",
  "Celebrity is the calmer, more upscale choice. Start with the Celebrity Edge ship guide, then see where she sails in 2027.",
@@ -100,4 +106,5 @@ _inject("cruises/index.html",_tiles([
 _inject("destinations/index.html",_tiles([
  ("Caribbean","/destinations/caribbean/","wl-caribbean",_n(lambda k:k.startswith("cruises/") and not _is_alaska(k) and "disney" not in k and not _is_cel(k))),
  ("Bahamas","/destinations/bahamas/",_heroof("cruises/perfect-day-at-cococay-guide","wl-bahamas"),_n(_is_bah)),
- ("Alaska","/destinations/alaska/",_heroof("cruises/royal-caribbean-alaska-cruises-2027","wl-alaska"),_n(_is_alaska))]))
+ ("Alaska","/destinations/alaska/",_heroof("cruises/royal-caribbean-alaska-cruises-2027","wl-alaska"),_n(_is_alaska)),
+ ("Mexico","/destinations/mexico/","mx-playa",_n(_is_mex))]))
