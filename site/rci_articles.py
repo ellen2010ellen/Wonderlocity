@@ -1,16 +1,17 @@
 # Royal Caribbean feature articles (Icon of the Seas, Star of the Seas, Thrill Island guide).
 # Executed from build.py after msc_articles.py (shares globals and the .mx brochure theme). Photos: Royal Caribbean International (img/rci/).
 from PIL import Image as _PILImage
+_IMGD = 'rci'
 
 def _rsz(name):
     try:
-        return _PILImage.open(os.path.join(ROOT, "img", "rci", name + ".jpg")).size
+        return _PILImage.open(os.path.join(ROOT, "img", _IMGD, name + ".jpg")).size
     except Exception:
         return (1400, 933)
 
 def _ri(name, alt):
     w, h = _rsz(name)
-    return '<img src="/img/rci/'+name+'.jpg" alt="'+alt+'" loading="lazy" width="'+str(w)+'" height="'+str(h)+'">'
+    return '<img src="/img/'+_IMGD+'/'+name+'.jpg" alt="'+alt+'" loading="lazy" width="'+str(w)+'" height="'+str(h)+'">'
 
 def rf(name, alt, cap):
     return '<figure>'+_ri(name,alt)+'<figcaption>'+cap+' Photo: Royal Caribbean International.</figcaption></figure>'
@@ -33,7 +34,7 @@ _RX_CREDIT = "All photos: Royal Caribbean International."
 def rx_page(c):
     slug = c["slug"]; url = "https://wonderlocity.com/"+slug+"/"
     crumbs_l = [("Home","/"),("Cruises","/cruises/"),(c["crumb"],None)]
-    h = '<div class="mx"><section class="cf-hero phero" style="background-image:url(\'/img/rci/'+c["hero"]+'.jpg\');background-position:'+c["hero_pos"]+';--hero-m:'+c["hero_pos_m"]+'"><div class="wrap inner">'
+    h = '<div class="mx"><section class="cf-hero phero" style="background-image:url(\'/img/'+_IMGD+'/'+c["hero"]+'.jpg\');background-position:'+c["hero_pos"]+';--hero-m:'+c["hero_pos_m"]+'"><div class="wrap inner">'
     h += '<div class="crumb">'+crumbs(crumbs_l)+'</div><p class="kicker">'+c["kicker"]+'</p><h1>'+c["h1"]+'</h1></div>'+_MX_WAVE+'</section>'
     h += '<div class="cf-stats">'+"".join('<div><b>'+a+'</b><span>'+b+'</span></div>' for a,b in c["stats"])+'</div>'
     h += '<div class="cf-intro"><p class="lede">'+c["lede"]+'</p><div class="pillrow">'+"".join('<span class="pill">'+p+'</span>' for p in c["pills"])+'</div>'
@@ -52,7 +53,7 @@ def rx_page(c):
     if cards:
         h += '<section class="cf-itin" id="itineraries"><div class="wrap"><h2>'+c["itin_h"]+'</h2><p class="sub">'+c["itin_sub"]+'</p><div class="cf-cards c'+str(len(cards))+'">'
         for n,u,ph,tag,ports,desc,when in cards:
-            h += '<div class="cf-trip"><div class="ph" style="background-image:url(\'/img/rci/'+ph+'.jpg\')"></div><div class="b"><span class="tag">'+tag+'</span><div class="nights">'+n+' <small>'+u+'</small></div><div class="chips">'+"".join("<span>"+p+"</span>" for p in ports)+'</div><p>'+desc+'</p><p class="when">'+when+'</p><a class="btn btn-green" href="/contact/">Get this priced</a></div></div>'
+            h += '<div class="cf-trip"><div class="ph" style="background-image:url(\'/img/'+_IMGD+'/'+ph+'.jpg\')"></div><div class="b"><span class="tag">'+tag+'</span><div class="nights">'+n+' <small>'+u+'</small></div><div class="chips">'+"".join("<span>"+p+"</span>" for p in ports)+'</div><p>'+desc+'</p><p class="when">'+when+'</p><a class="btn btn-green" href="/contact/">Get this priced</a></div></div>'
         h += '</div></div></section>'
     h += '<section class="cf-gal"><div class="wrap"><h2>'+c.get("gal_h","Photo tour")+'</h2><div class="cf-mosaic ten">'
     for nm,cls,alt in c["mosaic"]:
