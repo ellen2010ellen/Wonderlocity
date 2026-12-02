@@ -20,12 +20,13 @@ def _pick(pred):
 _ROY = ("icon-of-the-seas","star-of-the-seas","utopia-of-the-seas","cococay","royal-caribbean")
 def _is_msc(k): return k.startswith("cruises/msc-")
 def _is_roy(k): return k.startswith("cruises/") and any(x in k for x in _ROY)
+def _is_cel(k): return k.startswith("cruises/celebrity-")
 def _is_car(k): return k.startswith("cruises/carnival-")
 def _is_bah(k): return k in ("cruises/perfect-day-at-cococay-guide","cruises/utopia-of-the-seas-from-port-canaveral","cruises/utopia-of-the-seas-restaurants-and-bars","cruises/star-of-the-seas-from-port-canaveral","cruises/msc-seashore-from-port-canaveral","cruises/msc-seashore-restaurants-bars-nightlife","cruises/royal-caribbean-thrill-island-surfside-guide")
 def _is_alaska(k): return "alaska" in k
 def _is_carib(k): return k.startswith("cruises/") and not _is_alaska(k) and not k.endswith("disney-cruise-from-port-canaveral") and k not in ("cruises/port-canaveral-vs-miami",) or k=="cruises/port-canaveral-vs-miami"
 
-_CRUISE_NAV = [("All cruises","/cruises/"),("MSC","/cruises/msc/"),("Royal Caribbean","/cruises/royal-caribbean/"),("Carnival","/cruises/carnival/")]
+_CRUISE_NAV = [("All cruises","/cruises/"),("MSC","/cruises/msc/"),("Royal Caribbean","/cruises/royal-caribbean/"),("Carnival","/cruises/carnival/"),("Celebrity","/cruises/celebrity/")]
 _DEST_NAV = [("All destinations","/destinations/"),("Caribbean","/destinations/caribbean/"),("Bahamas","/destinations/bahamas/"),("Alaska","/destinations/alaska/"),("Maldives","/destinations/maldives/"),("Orlando","/destinations/orlando/"),("Punta Cana","/destinations/punta-cana/")]
 
 def _hub(path, crumb_items, h1, hero, title, desc, intro, arts, nav, here):
@@ -64,7 +65,7 @@ _hub("cruises/carnival/index.html",_cr+[("Carnival",None)],"Carnival Cruise Line
 _hub("destinations/caribbean/index.html",_de+[("Caribbean",None)],"Caribbean","wl-caribbean",
  "Caribbean Cruises and Trips: Guides by Ship and Port | Wonderlocity","Caribbean cruise guides from Miami and Port Canaveral: ships, itineraries, costs and what to do in port.",
  "The Caribbean is the easiest first cruise from Florida. These guides cover the ships, ports and costs so you can pick a line and a departure port.",
- _pick(lambda k:k.startswith("cruises/") and not _is_alaska(k) and "disney" not in k),_DEST_NAV,"/destinations/caribbean/")
+ _pick(lambda k:k.startswith("cruises/") and not _is_alaska(k) and "disney" not in k and not _is_cel(k)),_DEST_NAV,"/destinations/caribbean/")
 _hub("destinations/bahamas/index.html",_de+[("Bahamas",None)],"Bahamas",_heroof("cruises/perfect-day-at-cococay-guide","wl-bahamas"),
  "Bahamas Cruises: CocoCay, Nassau and Short Getaways | Wonderlocity","Bahamas cruise guides: Perfect Day at CocoCay, 3 and 4 night sailings on Utopia and Star of the Seas, MSC Seashore.",
  "Three and four night Bahamas cruises are the easiest way to try a cruise. Guides to CocoCay, the ships that sail there and what is included.",
@@ -73,3 +74,7 @@ _hub("destinations/alaska/index.html",_de+[("Alaska",None)],"Alaska",_heroof("cr
  "Alaska Cruises 2027: Ships, Ports, Glaciers | Wonderlocity","Alaska cruise guides for 2027: ships, ports, Hubbard Glacier and what it costs.",
  "Alaska is a different kind of cruise: glaciers, wildlife and small ports. Start with the 2027 Royal Caribbean overview.",
  _pick(_is_alaska),_DEST_NAV,"/destinations/alaska/")
+_hub("cruises/celebrity/index.html",_cr+[("Celebrity",None)],"Celebrity Cruises",_heroof("cruises/celebrity-edge-alaska-2027-from-seattle","wl-celebrity"),
+ "Celebrity Cruises: Celebrity Edge, Alaska 2027, Dining | Wonderlocity","Celebrity Cruises guides: Celebrity Edge, how Celebrity compares with Royal Caribbean and Carnival, dining, Alaska 2027 and Australia.",
+ "Celebrity is the calmer, more upscale choice. Start with the Celebrity Edge ship guide, then see where she sails in 2027.",
+ _pick(_is_cel),_CRUISE_NAV,"/cruises/celebrity/")
