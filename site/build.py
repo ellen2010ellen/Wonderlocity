@@ -86,6 +86,15 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.92);ba
 .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px}
 .nav ul a:hover{color:var(--gold)}
 .nav .cta{display:flex;align-items:center;gap:14px}
+.has-sub>.caret{display:none}
+@media(min-width:861px){.nav ul>li.has-sub{position:relative;padding:26px 0;margin:-26px 0}.nav ul>li.has-sub>a::after{content:"";display:inline-block;margin-left:7px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.6}
+.nav ul.sub{display:none;position:absolute;top:100%;left:-18px;min-width:236px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(31,44,40,.14);padding:10px 8px;flex-direction:column;gap:0;z-index:60}
+.has-sub:hover>ul.sub,.has-sub:focus-within>ul.sub{display:flex}
+.nav ul.sub li a{display:block;padding:9px 14px;border-radius:8px;font-size:14.5px;white-space:nowrap}
+.nav ul.sub li a:hover{background:var(--sand);color:var(--green-dark)}}
+@media(max-width:860px){.nav ul.open .has-sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}.nav ul.open .has-sub>a{flex:1}.has-sub>.caret{display:block;background:none;border:0;width:40px;height:32px;cursor:pointer;position:relative}.has-sub>.caret::before{content:"";position:absolute;left:14px;top:9px;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:.2s}.has-sub.sub-open>.caret::before{transform:rotate(-135deg);top:13px}
+.nav ul.open ul.sub{display:none;flex-basis:100%;flex-direction:column;gap:2px;padding:6px 0 4px 14px;list-style:none;margin:0}.nav ul.open .has-sub.sub-open>ul.sub{display:flex}.nav ul.open ul.sub a{display:block;padding:7px 0;font-size:15px;color:var(--muted)}}
+
 .lang{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:4px 10px}
 .burger{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--ink)}
 .phero{position:relative;height:46vh;min-height:320px;overflow:hidden;color:#fff;background-size:cover;background-position:center}
@@ -153,8 +162,10 @@ _FOLLOW = ('<div><h4>Follow</h4><ul><li><a href="'+PINTEREST_URL+'" target="_bla
 HEADER = """<header class="site"><div class="wrap nav">
 <a class="brand" href="/"><b>Wonderlocity</b></a>
 <nav><ul id="menu">
-<li><a href="/destinations/">Destinations</a></li>
-<li><a href="/cruises/">Cruises</a></li>
+<li class="has-sub"><a href="/destinations/">Destinations</a><button class="caret" type="button" aria-label="Show Destinations menu" aria-expanded="false"></button>
+<ul class="sub"><li><a href="/destinations/">All destinations</a></li><li><a href="/destinations/caribbean/">Caribbean</a></li><li><a href="/destinations/bahamas/">Bahamas</a></li><li><a href="/destinations/alaska/">Alaska</a></li><li><a href="/destinations/maldives/">Maldives</a></li><li><a href="/destinations/orlando/">Orlando and Florida</a></li><li><a href="/destinations/punta-cana/">Punta Cana</a></li></ul></li>
+<li class="has-sub"><a href="/cruises/">Cruises</a><button class="caret" type="button" aria-label="Show Cruises menu" aria-expanded="false"></button>
+<ul class="sub"><li><a href="/cruises/">All cruises</a></li><li><a href="/cruises/msc/">MSC Cruises</a></li><li><a href="/cruises/royal-caribbean/">Royal Caribbean</a></li><li><a href="/cruises/carnival/">Carnival</a></li><li><a href="/cruises/cruises-from-miami/">Cruises from Miami</a></li><li><a href="/cruises/cruises-from-orlando-port-canaveral/">From Port Canaveral</a></li></ul></li>
 <li><a href="/family/">Family Trips</a></li>
 <li><a href="/guides/">Travel Guides</a></li>
 """ + _PIN_LI + """</ul></nav>
@@ -171,7 +182,7 @@ FOOTER = """<footer class="site"><div class="wrap">
 </div>
 <div class="legal"><span>&copy; 2026 Wonderlocity. All rights reserved.</span><span><a href="/disclosure/">Affiliate disclosure</a> &nbsp; <a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a></span></div>
 </div></footer>
-<script>(function(){var b=document.getElementById('burger'),m=document.getElementById('menu');if(b)b.addEventListener('click',function(){m.classList.toggle('open');});})();</script>"""
+<script>(function(){var b=document.getElementById('burger'),m=document.getElementById('menu');if(b)b.addEventListener('click',function(){m.classList.toggle('open');});[].slice.call(document.querySelectorAll('.has-sub>.caret')).forEach(function(c){c.addEventListener('click',function(){var li=c.parentNode;var o=li.classList.toggle('sub-open');c.setAttribute('aria-expanded',o?'true':'false');});});})();</script>"""
 
 JS_NONE = ""
 
@@ -2050,6 +2061,7 @@ def _scan_articles():
             m3 = _r2.search(r"phero\" style=\"background-image:url\('([^']+)'\)",h)
             if not (m1 and m3): continue
             img = m3.group(1).replace("-hero.jpg","-card.jpg").replace("w=1920&h=900","w=900&h=600").replace("/1920/900","/900/600")
+            if img.startswith("/img/") and not os.path.exists(os.path.join(ROOT,img.lstrip("/"))): img = m3.group(1)
             label,cats = FEED_META.get(key,("Cruises","cruises") if key.startswith("cruises/") else ("Guide",""))
             out[key] = {"url":"/"+key+"/","title":m1.group(1).strip(),"desc":(m2.group(1) if m2 else ""),"img":img,"label":label,"cats":cats}
     return out
@@ -2115,6 +2127,7 @@ def _build_feed_html(arts):
         '<div class="fmore"><button class="btn btn-green" id="fmore" type="button">Show more stories</button></div></div>'+STORY_JS+'</section><!--/FEED-->')
 
 _ARTS = _scan_articles()
+exec(compile(open(os.path.join(ROOT,'hubs.py'),encoding='utf-8').read(),'hubs.py','exec'))
 
 # ---- inject feed into the homepage (between markers; first run inserts after the hero) ----
 _hp = os.path.join(ROOT,"index.html"); _hh = open(_hp,encoding="utf-8").read()
