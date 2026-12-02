@@ -67,6 +67,19 @@ def img_url(seed, w, h):
         return base + sep + "w=" + str(w) + "&h=" + str(h) + "&crop=faces,entropy"
     return "https://picsum.photos/seed/" + seed + "/" + str(w) + "/" + str(h)
 
+_UB = "https://images.unsplash.com/photo-%s?fm=jpg&q=80&fit=crop"
+REAL_IMAGES.update({
+    "mx-cancun-aerial": _UB % "1630252421399-ddde79af47b3",
+    "mx-cancun-kite":   _UB % "1642789171576-0a9a23aba1be",
+    "mx-isla":          _UB % "1752508653441-fbaf5f5ac8b0",
+    "mx-tulum-beach":   _UB % "1610565094701-ddfce4af14b5",
+    "mx-tulum-ruins":   _UB % "1709069197630-ab08b5fa0e27",
+    "mx-cenote":        _UB % "1532449637670-ba23a300b8ff",
+    "mx-chichen":       _UB % "1768131816003-c67d61ecc448",
+    "mx-cabo":          _UB % "1728330206097-badb4a075419",
+    "mx-playa":         _UB % "1640617547924-a7effcfec775",
+})
+
 CSS = r"""
 :root{--ink:#20211e;--bg:#faf8f3;--surface:#fff;--green:#2f5d50;--green-dark:#234a40;--sand:#ece4d6;--gold:#b06a2c;--muted:#6c6f69;--line:#e3ddcf;--radius:12px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -1089,7 +1102,11 @@ listing_page("guides/index.html","https://wonderlocity.com/guides/",
   ("Outer Banks weekend","/guides/outer-banks-weekend/","wlguide14","","Costs and a plan, from Virginia Beach."),
   ("Williamsburg weekend","/guides/williamsburg-weekend/","wlguide15","","What to do, from Virginia Beach."),
   ("Best family resorts in the Caribbean","/guides/caribbean-family-resorts/","wlguide16","","By budget and kid age, with real prices."),
-  ("Cancun vs Punta Cana vs Nassau","/guides/cancun-vs-punta-cana-vs-nassau/","wlguide17","","Flight time, price, and vibe, compared.")])
+  ("Cancun vs Punta Cana vs Nassau","/guides/cancun-vs-punta-cana-vs-nassau/","wlguide17","","Flight time, price, and vibe, compared."),
+  ("Where to go in Mexico the first time","/guides/where-to-go-in-mexico-first-time/","mx-cancun-aerial","","Cancun, Playa del Carmen, Tulum, Los Cabos and the islands compared."),
+  ("Cancun vs Playa del Carmen vs Tulum","/guides/cancun-vs-playa-del-carmen-vs-tulum/","mx-tulum-ruins","","Transfer time, beaches and who each one suits."),
+  ("Best time to visit Cancun and the Riviera Maya","/guides/best-time-to-visit-cancun-riviera-maya/","mx-isla","","Month by month weather, prices, storms and seaweed."),
+  ("Best beaches in Mexico","/guides/best-beaches-in-mexico/","mx-tulum-beach","","Calm water for kids, scenic stretches for couples, where not to swim.")])
 
 listing_page("essentials/index.html","https://wonderlocity.com/essentials/",
  [("Home","/"),("Travel essentials",None)],"Travel essentials","wl-ess-hero",
