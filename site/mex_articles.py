@@ -1,17 +1,6 @@
 # Mexico destination articles (exec'd from build.py after cel2_articles.py)
 # Photos are free Unsplash images, loaded by URL through img_url (same method as the other guides).
-_UB = "https://images.unsplash.com/photo-%s?fm=jpg&q=80&fit=crop"
-REAL_IMAGES.update({
-    "mx-cancun-aerial": _UB % "1630252421399-ddde79af47b3",
-    "mx-cancun-kite":   _UB % "1642789171576-0a9a23aba1be",
-    "mx-isla":          _UB % "1752508653441-fbaf5f5ac8b0",
-    "mx-tulum-beach":   _UB % "1610565094701-ddfce4af14b5",
-    "mx-tulum-ruins":   _UB % "1709069197630-ab08b5fa0e27",
-    "mx-cenote":        _UB % "1532449637670-ba23a300b8ff",
-    "mx-chichen":       _UB % "1768131816003-c67d61ecc448",
-    "mx-cabo":          _UB % "1728330206097-badb4a075419",
-    "mx-playa":         _UB % "1640617547924-a7effcfec775",
-})
+# photo ids for these articles are registered near the top of build.py (REAL_IMAGES.update with mx- keys)
 
 _MX_CR = [("Home","/"),("Travel guides","/guides/")]
 _MX_REL_ALL = [
