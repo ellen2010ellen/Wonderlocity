@@ -78,6 +78,12 @@ REAL_IMAGES.update({
     "mx-chichen":       _UB % "1768131816003-c67d61ecc448",
     "mx-cabo":          _UB % "1728330206097-badb4a075419",
     "mx-playa":         _UB % "1640617547924-a7effcfec775",
+    "cr-ship-sunset":   _UB % "1764334321119-22e12fccb6ff",
+    "cr-window":        _UB % "1761953035303-f294eb56dd53",
+    "cr-loungers":      _UB % "1572018093802-1e39c535d31a",
+    "cr-cocktail":      _UB % "1750124933194-e021f47b5f8b",
+    "cr-passport-clip": _UB % "1487274910620-1add53247020",
+    "cr-passport-kb":   _UB % "1639034741369-1e0c771adaeb",
 })
 
 CSS = r"""
@@ -1106,7 +1112,11 @@ listing_page("guides/index.html","https://wonderlocity.com/guides/",
   ("Where to go in Mexico the first time","/guides/where-to-go-in-mexico-first-time/","mx-cancun-aerial","","Cancun, Playa del Carmen, Tulum, Los Cabos and the islands compared."),
   ("Cancun vs Playa del Carmen vs Tulum","/guides/cancun-vs-playa-del-carmen-vs-tulum/","mx-tulum-ruins","","Transfer time, beaches and who each one suits."),
   ("Best time to visit Cancun and the Riviera Maya","/guides/best-time-to-visit-cancun-riviera-maya/","mx-isla","","Month by month weather, prices, storms and seaweed."),
-  ("Best beaches in Mexico","/guides/best-beaches-in-mexico/","mx-tulum-beach","","Calm water for kids, scenic stretches for couples, where not to swim.")])
+  ("Best beaches in Mexico","/guides/best-beaches-in-mexico/","mx-tulum-beach","","Calm water for kids, scenic stretches for couples, where not to swim."),
+  ("How much does a cruise really cost","/guides/how-much-does-a-cruise-really-cost/","cr-ship-sunset","","Gratuities, drinks, excursions and parking on top of the fare."),
+  ("Are cruise drink packages worth it","/guides/are-cruise-drink-packages-worth-it/","cr-cocktail","","The break-even math and 2026 prices."),
+  ("Inside vs ocean view vs balcony","/guides/inside-vs-ocean-view-vs-balcony-cruise-cabin/","cr-window","","Which cabin to book, with a real price example."),
+  ("Documents you need for a cruise","/guides/documents-you-need-for-a-cruise/","cr-passport-clip","","Passport, birth certificate and Real ID rules for US citizens.")])
 
 listing_page("essentials/index.html","https://wonderlocity.com/essentials/",
  [("Home","/"),("Travel essentials",None)],"Travel essentials","wl-ess-hero",
@@ -2008,6 +2018,7 @@ exec(compile(open(os.path.join(ROOT,'rci2_articles.py'),encoding='utf-8').read()
 exec(compile(open(os.path.join(ROOT,'cel_articles.py'),encoding='utf-8').read(),'cel_articles.py','exec'))
 exec(compile(open(os.path.join(ROOT,'cel2_articles.py'),encoding='utf-8').read(),'cel2_articles.py','exec'))
 exec(compile(open(os.path.join(ROOT,'mex_articles.py'),encoding='utf-8').read(),'mex_articles.py','exec'))
+exec(compile(open(os.path.join(ROOT,'cp_articles.py'),encoding='utf-8').read(),'cp_articles.py','exec'))
 
 # ===== Family hub + homepage story feed (added Nov 2026) =====
 import glob as _g2, re as _r2, html as _h2
@@ -2068,6 +2079,10 @@ FEED_META = {
  "guides/cancun-vs-playa-del-carmen-vs-tulum":("Mexico","beach family"),
  "guides/best-time-to-visit-cancun-riviera-maya":("Mexico","beach family"),
  "guides/best-beaches-in-mexico":("Mexico","beach family"),
+ "guides/how-much-does-a-cruise-really-cost":("Cruises","cruises family"),
+ "guides/are-cruise-drink-packages-worth-it":("Cruises","cruises family"),
+ "guides/inside-vs-ocean-view-vs-balcony-cruise-cabin":("Cruises","cruises family"),
+ "guides/documents-you-need-for-a-cruise":("Cruises","cruises family"),
  "guides/punta-cana-best-resorts":("Beach and resorts","beach"),
  "guides/cancun-vs-punta-cana-vs-nassau":("Beach and resorts","beach"),
  "guides/maldives-vs-bora-bora":("Honeymoon","beach"),
@@ -2079,7 +2094,7 @@ FEED_META = {
  "destinations/punta-cana":("Destination","beach family"),
  "destinations/orlando":("Destination","family"),
 }
-FEED_ORDER = ["cruises/celebrity-xcel-caribbean-from-miami-2026-2027","cruises/celebrity-xcel-ship-guide","cruises/celebrity-edge-alaska-2027-from-seattle","cruises/celebrity-edge-ship-guide","guides/where-to-go-in-mexico-first-time","guides/best-time-to-visit-cancun-riviera-maya","cruises/perfect-day-at-cococay-guide","cruises/icon-of-the-seas-from-miami","cruises/utopia-of-the-seas-from-port-canaveral","cruises/royal-caribbean-alaska-cruises-2027","cruises/msc-world-america-from-miami","cruises/star-of-the-seas-from-port-canaveral","cruises/msc-seashore-from-port-canaveral","cruises/carnival-celebration-from-miami","cruises/msc-seaside-from-miami","cruises/carnival-horizon-from-miami","cruises/msc-yacht-club-guide","cruises/msc-world-america-cabins-and-suites","cruises/msc-world-america-dining-and-kids","cruises/msc-seashore-restaurants-bars-nightlife","cruises/carnival-mardi-gras-from-port-canaveral","cruises/cruises-from-orlando-port-canaveral","cruises/cruises-from-miami","cruises/port-canaveral-vs-miami","cruises/best-cruises-from-florida-for-families","cruises/disney-cruise-from-port-canaveral","guides/orlando-with-kids-without-theme-parks","guides/best-beaches-near-orlando-for-families",
+FEED_ORDER = ["cruises/celebrity-xcel-caribbean-from-miami-2026-2027","cruises/celebrity-xcel-ship-guide","cruises/celebrity-edge-alaska-2027-from-seattle","cruises/celebrity-edge-ship-guide","guides/how-much-does-a-cruise-really-cost","guides/where-to-go-in-mexico-first-time","guides/best-time-to-visit-cancun-riviera-maya","guides/inside-vs-ocean-view-vs-balcony-cruise-cabin","guides/are-cruise-drink-packages-worth-it","guides/documents-you-need-for-a-cruise","cruises/perfect-day-at-cococay-guide","cruises/icon-of-the-seas-from-miami","cruises/utopia-of-the-seas-from-port-canaveral","cruises/royal-caribbean-alaska-cruises-2027","cruises/msc-world-america-from-miami","cruises/star-of-the-seas-from-port-canaveral","cruises/msc-seashore-from-port-canaveral","cruises/carnival-celebration-from-miami","cruises/msc-seaside-from-miami","cruises/carnival-horizon-from-miami","cruises/msc-yacht-club-guide","cruises/msc-world-america-cabins-and-suites","cruises/msc-world-america-dining-and-kids","cruises/msc-seashore-restaurants-bars-nightlife","cruises/carnival-mardi-gras-from-port-canaveral","cruises/cruises-from-orlando-port-canaveral","cruises/cruises-from-miami","cruises/port-canaveral-vs-miami","cruises/best-cruises-from-florida-for-families","cruises/disney-cruise-from-port-canaveral","guides/orlando-with-kids-without-theme-parks","guides/best-beaches-near-orlando-for-families",
  "guides/things-to-do-with-kids-virginia-beach","cruises/carnival-from-norfolk-with-kids","essentials/family-cruise-packing-list","guides/road-trip-virginia-beach-to-orlando-with-kids","guides/disney-vs-universal-kids-6-12",
  "cruises/carnival-cruise-line-review","guides/disney-or-universal-toddlers","guides/caribbean-family-resorts",
  "cruises/carnival-caribbean-itineraries","guides/williamsburg-weekend","guides/italy-10-day-itinerary","guides/orlando-on-a-budget",
