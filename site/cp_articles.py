@@ -21,7 +21,7 @@ def _cprel(slug, n=6):
 # 1. How much does a cruise really cost
 # ---------------------------------------------------------------------------
 rich_page("guides/how-much-does-a-cruise-really-cost/index.html","https://wonderlocity.com/guides/how-much-does-a-cruise-really-cost/",
- _CP_CR+[("What a cruise really costs",None)],"How Much Does a Cruise Really Cost?","cr-ship-sunset",
+ _CP_CR+[("What a cruise really costs",None)],"How Much Does a Cruise Really Cost?","cr-ut-aerial",
  "How Much Does a Cruise Really Cost? Fare, Tips, Drinks, Extras | Wonderlocity",
  "The advertised cruise fare is only the start. See what a 7-night cruise really costs for two once you add gratuities, drinks, excursions, parking and insurance.",
  "The price you see online is the cruise fare only. For two adults on a 7-night Caribbean cruise, plan to add roughly $1,100 to $2,300 on top of the fare for taxes, gratuities, a few excursions, some drinks, parking and insurance, so a cruise advertised from $978 per person is more realistically a $3,100 to $4,200 week for two before flights.",
@@ -29,7 +29,7 @@ rich_page("guides/how-much-does-a-cruise-really-cost/index.html","https://wonder
  "<p>Cruises look cheap because the headline fare covers your cabin, most meals and the entertainment, and nothing else. Everything else is priced separately. That is not a trick, but if you do not plan for it the final bill can be a surprise. Here is the full picture, line by line.</p>"
  "<h2>What the fare includes</h2>"
  "<p>Your cabin, meals in the main dining room and buffet, most shows, the pools and the kids club. What it usually leaves out: gratuities, alcohol and many drinks, specialty restaurants, Wi-Fi, spa treatments, shore excursions and the cost of getting to the port. Check on the booking page whether taxes and port fees are included in the price you are looking at, because lines show it both ways.</p>"
- "{{FIG|cr-loungers|Deck loungers on a cruise ship looking out over a tropical coast}}"
+ "{{FIG|cr-st-pearl|Guests walking through the glowing Pearl on Royal Caribbean Star of the Seas}}"
  "<h2>Gratuities: a daily charge on every cruise</h2>"
  "<p>Most lines add a daily service charge per person, including children, usually billed to your account automatically. In 2026 several lines raised it: Carnival moved to $17 per person per day for standard cabins and $19 for suites, MSC to $17 (and $23 for Yacht Club suites) per night, and Princess and Holland America to $18 and $20. Mainstream lines now generally charge about $17 to $22 per person per day. For two adults on 7 nights that is roughly $240 to $310.</p>"
  "<h2>Drinks: the biggest swing</h2>"
@@ -65,7 +65,7 @@ rich_page("guides/how-much-does-a-cruise-really-cost/index.html","https://wonder
 # 2. Are cruise drink packages worth it
 # ---------------------------------------------------------------------------
 rich_page("guides/are-cruise-drink-packages-worth-it/index.html","https://wonderlocity.com/guides/are-cruise-drink-packages-worth-it/",
- _CP_CR+[("Are drink packages worth it",None)],"Are Cruise Drink Packages Worth It?","cr-cocktail",
+ _CP_CR+[("Are drink packages worth it",None)],"Are Cruise Drink Packages Worth It?","cr-parrot",
  "Are Cruise Drink Packages Worth It? The Break-Even Math | Wonderlocity",
  "Is the cruise drink package worth the price? See the 2026 prices on Royal Caribbean, Carnival and Celebrity and how many drinks a day you need to break even.",
  "A cruise drink package is worth it only if you will have roughly six alcoholic drinks a day, because packages cost about $56 to $115 per person per day before an 18 to 20 percent service charge, and every adult in the cabin usually has to buy it.",
@@ -77,7 +77,7 @@ rich_page("guides/are-cruise-drink-packages-worth-it/index.html","https://wonder
  "<tr><td>Carnival CHEERS!</td><td>$69.95 before sailing, $74.95 onboard</td></tr>"
  "<tr><td>Celebrity Classic</td><td>From $65 pp per day</td></tr></table>"
  "<p>Royal Caribbean uses dynamic pricing, so the same package can cost much less when you buy early. It covers drinks priced up to $14 each and adds an 18 percent gratuity. Carnival covers drinks up to $20 and adds a 20 percent service charge. Celebrity covers up to $12 per drink and also adds 20 percent.</p>"
- "{{FIG|cr-loungers|Passengers relaxing on deck loungers on a cruise ship}}"
+ "{{FIG|cr-msc-cocktail|A cocktail bar on MSC Seashore}}"
  "<h2>The break-even math</h2>"
  "<p>Take a package at $70 per day. With an 18 to 20 percent charge it is about $83 to $84 a day. A cruise cocktail is often $12 to $14, and with the same percentage added it costs about $14 to $17. Divide: $84 by roughly $14 gives about <strong>six drinks a day</strong>. If you have fewer than that most days, paying per drink is cheaper. Remember that you will not drink six drinks on port days when you are off the ship all afternoon, so be realistic.</p>"
  "<h2>The rules that surprise people</h2>"
@@ -108,7 +108,7 @@ rich_page("guides/are-cruise-drink-packages-worth-it/index.html","https://wonder
 # 3. Inside vs ocean view vs balcony
 # ---------------------------------------------------------------------------
 rich_page("guides/inside-vs-ocean-view-vs-balcony-cruise-cabin/index.html","https://wonderlocity.com/guides/inside-vs-ocean-view-vs-balcony-cruise-cabin/",
- _CP_CR+[("Inside vs balcony cabin",None)],"Inside vs Ocean View vs Balcony: Which Cruise Cabin to Book","cr-window",
+ _CP_CR+[("Inside vs balcony cabin",None)],"Inside vs Ocean View vs Balcony: Which Cruise Cabin to Book","cr-msc-oceanview",
  "Inside vs Ocean View vs Balcony Cruise Cabin: What to Book | Wonderlocity",
  "Inside, ocean view or balcony? Compare price, size and when each cruise cabin is worth it, with a real price example for a 7-night Alaska sailing.",
  "Book an inside cabin if you will be out all day and want the lowest price, a balcony if the scenery is the point (Alaska is the best example), and an ocean view only when it is cheaper than a balcony by enough to matter, since on one 7-night Alaska sailing the per-person quote was about $1,071 inside and $1,922 for a balcony.",
@@ -116,13 +116,14 @@ rich_page("guides/inside-vs-ocean-view-vs-balcony-cruise-cabin/index.html","http
  "<p>The cabin you choose changes the price more than almost any other decision. Here is how to decide, so you only pay for the space you will actually use.</p>"
  "<h2>Real price example</h2>"
  "<p>One booking site quoted these per-person prices in late 2026 for the Celebrity Edge 7-night Alaska sailing from Seattle on June 25, 2027: <strong>inside $1,071, ocean view $1,668, balcony $1,922, suite $3,599.</strong> The balcony costs about $850 more per person than the inside, which is $1,700 more for two. Prices change daily and by sailing, but the pattern is typical.</p>"
- "{{FIG|cr-ship-sunset|A cruise ship sailing into a dramatic evening sky}}"
+ "{{FIG|cr-msc-balcony|A balcony cabin on MSC Seashore with the sea right outside the door}}"
  "<h2>Inside cabin: the best value</h2>"
  "<p>No window, but the cheapest fare and the same ship, food and shows. Rooms are roughly 150 to 200 square feet, depending on the ship. It suits travelers who are out all day and treat the cabin as a place to sleep. The upside: a very dark room helps with sleep and naps. The downside: no natural light, so you may lose track of time. Some ships now offer inside cabins with a virtual balcony screen showing a live view.</p>"
  "<h2>Ocean view: a window and daylight</h2>"
  "<p>A window or porthole gives you natural light and a view of the sea. Some have an obstructed view because a lifeboat sits in front. It is worth it when the price is close to an inside cabin, and not worth it when it is almost the price of a balcony.</p>"
  "<h2>Balcony: the favorite</h2>"
  "<p>A small private outdoor space with chairs, where you can have coffee at sunrise and watch the ship arrive in port. A balcony typically adds a space of roughly 40 to 55 square feet to the cabin. It is worth the extra money on scenic itineraries such as Alaska, the Norwegian fjords and Hawaii, or when you want a quiet place with a baby, a late sleeper or someone who gets seasick, as the fresh air helps. It is less valuable on a short Bahamas cruise where you are on shore most of the day.</p>"
+ "{{FIG|cr-cel-alaska|Passengers watching a glacier from the deck of Celebrity Edge in Alaska}}"
  "<h2>Suites: more room and perks</h2>"
  "<p>A suite gives you more space, a bigger balcony and often priority boarding, a dedicated lounge or restaurant and extra services. At more than double the price of a balcony, it is a splurge for special occasions or for families who need extra room.</p>"
  "<h2>Where in the ship matters</h2>"
@@ -165,6 +166,7 @@ rich_page("guides/documents-you-need-for-a-cruise/index.html","https://wonderloc
  "<p>A cruise that starts and ends at the same US port, for example a 7-night Caribbean cruise out of Miami or Port Canaveral. One-way cruises, repositioning cruises and cruises that include an international flight need a passport.</p>"
  "<h2>Why you should still bring a passport</h2>"
  "<p>If you miss the ship in a foreign port, get sick, or the itinerary changes and you need to fly home from another country, a birth certificate will not get you through the airport. A passport makes a bad day a manageable one. That is why the cruise lines recommend it even when it is not required.</p>"
+ "{{FIG|cr-cel-sunset|Sunset from the deck of Celebrity Edge, the kind of evening a missed ship would cost you}}"
  "<h2>Passport validity</h2>"
  "<p>The safest rule is a passport valid for at least six months after your cruise ends. Some closed-loop sailings are more flexible, but it is not guaranteed, so do not rely on it. Check your expiration date as soon as you book, since a routine passport renewal can take several weeks, so apply early or ask about expedited service.</p>"
  "<h2>What a Real ID does and does not do</h2>"

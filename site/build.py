@@ -84,6 +84,14 @@ REAL_IMAGES.update({
     "cr-cocktail":      _UB % "1750124933194-e021f47b5f8b",
     "cr-passport-clip": _UB % "1487274910620-1add53247020",
     "cr-passport-kb":   _UB % "1639034741369-1e0c771adaeb",
+    "cr-ut-aerial":     "/img/rci/ut-aerial.jpg",
+    "cr-st-pearl":      "/img/rci/st-pearl.jpg",
+    "cr-parrot":        "/img/rci/ut-pesky-parrot.jpg",
+    "cr-msc-cocktail":  "/img/msc/seashore-cocktail-bar.jpg",
+    "cr-msc-oceanview": "/img/msc/seashore-oceanview.jpg",
+    "cr-msc-balcony":   "/img/msc/seashore-balcony.jpg",
+    "cr-cel-alaska":    "/img/cel/ed-alaska-deck.jpg",
+    "cr-cel-sunset":    "/img/cel/ed-sunset-walk.jpg",
 })
 
 CSS = r"""
