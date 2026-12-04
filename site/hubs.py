@@ -24,7 +24,7 @@ def _is_cel(k): return k.startswith("cruises/celebrity-")
 def _is_car(k): return k.startswith("cruises/carnival-")
 def _is_bah(k): return k in ("cruises/perfect-day-at-cococay-guide","cruises/utopia-of-the-seas-from-port-canaveral","cruises/utopia-of-the-seas-restaurants-and-bars","cruises/star-of-the-seas-from-port-canaveral","cruises/msc-seashore-from-port-canaveral","cruises/msc-seashore-restaurants-bars-nightlife","cruises/royal-caribbean-thrill-island-surfside-guide")
 def _is_alaska(k): return "alaska" in k
-_MEX = ("guides/where-to-go-in-mexico-first-time","guides/cancun-vs-playa-del-carmen-vs-tulum","guides/best-time-to-visit-cancun-riviera-maya","guides/best-beaches-in-mexico","guides/cancun-travel-cost")
+_MEX = ("guides/where-to-go-in-mexico-first-time","guides/cancun-vs-playa-del-carmen-vs-tulum","guides/best-time-to-visit-cancun-riviera-maya","guides/best-beaches-in-mexico","guides/cancun-travel-cost","guides/things-to-know-before-going-to-cancun","guides/3-days-in-cancun-itinerary","essentials/cancun-all-inclusive-packing-list")
 def _is_mex(k): return k in _MEX
 def _is_carib(k): return k.startswith("cruises/") and not _is_alaska(k) and not k.endswith("disney-cruise-from-port-canaveral") and k not in ("cruises/port-canaveral-vs-miami",) or k=="cruises/port-canaveral-vs-miami"
 
