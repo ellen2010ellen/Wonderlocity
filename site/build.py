@@ -196,7 +196,7 @@ HEADER = """<header class="site"><div class="wrap nav">
 <li><a href="/family/">Family Trips</a></li>
 <li><a href="/guides/">Travel Guides</a></li>
 """ + _PIN_LI + """</ul></nav>
-<div class="cta">""" + _PIN_HDR + """<a class="btn btn-green" href="/contact/">Contact me</a>
+<div class="cta">""" + _PIN_HDR + """<a class="btn btn-green" href="/contact/">Get a Free Quote</a>
 <button class="burger" aria-label="Open menu" id="burger">&#9776;</button></div>
 </div></header>"""
 
@@ -204,7 +204,7 @@ FOOTER = """<footer class="site"><div class="wrap">
 <div class="fcols">
 <div><a class="brand" href="/">Wonderlocity</a><p>An independent travel advisory and resource based in Virginia Beach, Virginia, affiliated with the WorldVia Travel Network.</p></div>
 <div><h4>Explore</h4><ul><li><a href="/destinations/">Destinations</a></li><li><a href="/cruises/">Cruises</a></li><li><a href="/family/">Family Trips</a></li><li><a href="/guides/">Travel Guides</a></li><li><a href="/essentials/">Travel Essentials</a></li><li><a href="/deals/">Deals</a></li><li><a href="/trip-types/all-inclusive/">All-inclusive</a></li></ul></div>
-<div><h4>Work with me</h4><ul><li><a href="/plan/">Planning services</a></li><li><a href="/contact/">Contact me</a></li><li><a href="/about/">About Wonderlocity</a></li><li><a href="/resources/">Free resources</a></li></ul></div>
+<div><h4>Work with me</h4><ul><li><a href="/plan/">Planning services</a></li><li><a href="/contact/">Get a free quote</a></li><li><a href="/about/">About Wonderlocity</a></li><li><a href="/resources/">Free resources</a></li></ul></div>
 """ + _FOLLOW + """
 </div>
 <div class="legal"><span>&copy; 2026 Wonderlocity. All rights reserved.</span><span><a href="/disclosure/">Affiliate disclosure</a> &nbsp; <a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a></span></div>
@@ -212,6 +212,32 @@ FOOTER = """<footer class="site"><div class="wrap">
 <script>(function(){var b=document.getElementById('burger'),m=document.getElementById('menu');if(b)b.addEventListener('click',function(){m.classList.toggle('open');});[].slice.call(document.querySelectorAll('.has-sub')).forEach(function(li){var c=li.querySelector('.caret'),a=li.querySelector('a');function tg(e){e.preventDefault();var o=li.classList.toggle('sub-open');c.setAttribute('aria-expanded',o?'true':'false');}c.addEventListener('click',tg);a.addEventListener('click',function(e){if(window.innerWidth<=860)tg(e);});});})();</script>"""
 
 JS_NONE = ""
+
+CSS += """
+.updated{font-size:13.5px;color:var(--muted);margin:-6px 0 22px}
+.qcta{margin:34px 0;padding:28px 30px;border-radius:18px;background:#0b2e4f;color:#fff;text-align:center}
+.qcta h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:26px;margin:0 0 10px;color:#fff}
+.qcta p{margin:0 0 16px;color:#dbe7f3;font-size:16.5px;line-height:1.55}
+.qcta small{display:block;margin-top:10px;color:#9fb6cc;font-size:13px}
+.field select{width:100%;padding:12px 14px;border:1px solid #cfd8e0;border-radius:10px;font:inherit;background:#fff}
+"""
+QUOTE_CTA = ('<div class="qcta"><h3>Thinking about booking this trip?</h3>'
+    '<p>Not sure which sailing, resort or dates fit? I will compare your options, explain the total cost and find something that matches your budget and travel style.</p>'
+    '<a class="btn btn-gold" href="/contact/">Get my free quote</a><small>No obligation. No pressure.</small></div>')
+
+def _og_tags(body):
+    m = re.search(r'class="phero" style="background-image:url\(\'([^\']+)\'\)', body)
+    img = "https://wonderlocity.com/assets/img/og-cover.jpg"
+    if not m:
+        m = re.search(r"background-image:url\('(/img/[^']+)'\)", body)
+    if m:
+        u = m.group(1)
+        if u.startswith("/"):
+            u = "https://wonderlocity.com" + u
+        if "picsum.photos" not in u:
+            img = u.split("?")[0] if u.startswith("https://wonderlocity.com") else u
+    return ('<meta property="og:type" content="article"><meta property="og:site_name" content="Wonderlocity">'
+            '<meta property="og:image" content="' + img + '"><meta name="twitter:image" content="' + img + '">')
 
 def page(path, title, desc, canonical, body, schema):
     schema_tag = ""
@@ -229,10 +255,15 @@ def page(path, title, desc, canonical, body, schema):
         "<link rel=\"alternate\" hreflang=\"x-default\" href=\"" + canonical + "\">"
         "<meta property=\"og:title\" content=\"" + title + "\"><meta property=\"og:description\" content=\"" + desc + "\">"
         "<meta property=\"og:url\" content=\"" + canonical + "\"><meta name=\"twitter:card\" content=\"summary_large_image\">"
+        + _og_tags(body) +
         "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>"
         "<link href=\"https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap\" rel=\"stylesheet\">"
         "<style>" + CSS + "</style></head><body>"
         + HEADER + body + FOOTER + schema_tag + "</body></html>")
+    if path != "contact/index.html":
+        _slug = path.replace("/index.html", "").strip("/") or "home"
+        _tag = _slug.split("/")[-1]
+        html = html.replace('href="/contact/"', 'href="/contact/?from=' + _tag + '"')
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
@@ -266,7 +297,7 @@ def faq_block(faqs):
     return h, sch
 
 advisory = ('<div class="ctaband"><h2>Want this trip priced for your exact dates?</h2>'
-    '<a class="btn btn-gold" href="/contact/">Start a free planning chat</a></div>')
+    '<a class="btn btn-gold" href="/contact/">Get a free quote</a></div>')
 
 def affiliate_panel(dest):
     return ('<div class="panel"><h3>Check live prices for '+dest+'</h3>'
@@ -278,7 +309,7 @@ def affiliate_panel(dest):
 def cruise_panel():
     return ('<div class="panel"><h3>Get this cruise priced for your dates</h3>'
         '<p>Cruise fares change daily, and the cheapest cabin is not always the best deal once you add taxes, fees, and extras. Tell me your dates, your group, and your budget, and I will compare the sailings for you.</p>'
-        '<div class="links"><a class="btn btn-green" href="/contact/">Start a free planning chat</a>'
+        '<div class="links"><a class="btn btn-green" href="/contact/">Get a free quote</a>'
         '<a class="btn btn-green" href="/deals/">See current deals</a></div>'
         '<p class="disc">Wonderlocity earns a commission on some bookings at no extra cost to you. See our <a href="/disclosure/">affiliate disclosure</a>.</p></div>')
 
@@ -330,7 +361,7 @@ sizes = {}
 
 sizes['punta-cana'] = dest_page("punta-cana","Punta Cana","wl-pc-hero",
  "Punta Cana Travel Guide 2026: Real Costs, Best Time, Top Resorts | Wonderlocity",
- "See what a week all-inclusive in Punta Cana really costs in 2026, the best time to go, and how to book it. Get a free itinerary draft in 24 hours.",
+ "See what a week all-inclusive in Punta Cana really costs in 2026, the best time to go, and how to book it. Get a free itinerary draft in 1-2 business days.",
  "A week all-inclusive in Punta Cana runs $1,400 - $3,200 per person in 2026, covering round-trip flights from the US East Coast, a 4-star beachfront resort, all food and drinks, and airport transfers.",
  "Punta Cana is the easiest big beach win from the East Coast: nonstop flights are short, the all-inclusive value is strong, and you can go premium or budget on the same stretch of sand. The price gap comes down to season, resort tier, and how far in advance you book.",
  "Best value is late April to early June and November, when weather is still good and rates drop after peak. Avoid the late summer hurricane window if you want certainty. Christmas, New Year, and spring break are the most expensive weeks of the year.",
@@ -352,7 +383,7 @@ sizes['punta-cana'] = dest_page("punta-cana","Punta Cana","wl-pc-hero",
 
 sizes['maldives'] = dest_page("maldives","Maldives","wl-mv-hero",
  "Maldives Honeymoon Cost 2026: What a Week Really Costs | Wonderlocity",
- "What a 7-night Maldives honeymoon costs in 2026, where to splurge, where to save, and the best time to go. Free itinerary draft in 24 hours.",
+ "What a 7-night Maldives honeymoon costs in 2026, where to splurge, where to save, and the best time to go. Free itinerary draft in 1-2 business days.",
  "A 7-night Maldives honeymoon costs $4,500 - $11,000 per couple in 2026, covering round-trip flights from the US, an overwater villa, most meals, and the seaplane or speedboat transfer.",
  "The Maldives is the honeymoon benchmark for a reason, but the price range is enormous because the resort you pick drives almost everything. The smart play is to spend on the villa and skip the extras that look good in photos but add little.",
  "The dry season, roughly December to April, has the best weather and the highest prices. May, June, September, and October are quieter and cheaper, with a higher chance of short rain. For a honeymoon on a budget, shoulder months are the value sweet spot.",
@@ -374,7 +405,7 @@ sizes['maldives'] = dest_page("maldives","Maldives","wl-mv-hero",
 
 sizes['orlando'] = dest_page("orlando","Orlando and Disney","wl-or-hero",
  "Orlando and Disney World Cost 2026: Family of Four Budget | Wonderlocity",
- "What a week in Orlando costs for a family of four in 2026, including Disney tickets, hotels, and where families actually save. Free itinerary draft in 24 hours.",
+ "What a week in Orlando costs for a family of four in 2026, including Disney tickets, hotels, and where families actually save. Free itinerary draft in 1-2 business days.",
  "A week in Orlando for a family of four costs $3,800 - $7,500 in 2026, including round-trip flights, a near-park hotel, 4-day Disney World tickets, and a rental car.",
  "Orlando is where a clear plan saves the most money, because tickets, hotel location, and park days interact. Families overspend by buying more park days than they will use and by staying too far from the action. The fix is matching the ticket to the trip.",
  "Avoid summer heat and crowds and the December holidays for the highest prices. Late January to February, late August to September, and early December outside the holidays give lower crowds and better rates. Check the Disney crowd calendar before locking dates.",
@@ -404,23 +435,23 @@ about_body = ('<p class="answer">Wonderlocity is an independent travel resource 
  '<h2>Why faceless, for now</h2>'
  '<p>This site leads with destinations, not selfies. The focus is the planning and the numbers, not a personal brand. If that changes, you will meet the person behind Wonderlocity here first.</p>'
  '</div>'
- '<div class="ctaband"><h2>Have a trip in mind? Let us price it.</h2><a class="btn btn-gold" href="/contact/">Start a free planning chat</a></div>')
+ '<div class="ctaband"><h2>Have a trip in mind? Let us price it.</h2><a class="btn btn-gold" href="/contact/">Get a free quote</a></div>')
 
 simple_page("about","About Wonderlocity | Honest Trip Costs, Real Planning","Wonderlocity is an independent travel resource and advisory in Virginia Beach, VA, affiliated with WorldVia. Honest costs first, planning when you want it.","About Wonderlocity","wl-about-hero",about_body,
  {"@type":"AboutPage","name":"About Wonderlocity"})
 
 plan_faqs = [("Do you charge a fee to plan my trip?","Most leisure trips, like all-inclusive weeks, cruises, and Disney, have no planning fee, because we are paid a commission by the suppliers. Complex multi-country itineraries may carry a planning fee, quoted up front before any work begins."),
- ("How fast do I get an itinerary?","You get a first draft within 24 hours of our planning chat, then we refine it together until it is right."),
+ ("How fast do I get an itinerary?","You get a first draft within 1-2 business days of our planning chat, then we refine it together until it is right."),
  ("Can you get better prices than booking myself?","Often yes. Through the WorldVia host network we can access rates and perks that are not always public, and we watch for price drops after booking."),
  ("What if I just want to book it myself?","That is welcome too. Every guide on the site links to our booking partners, so you can self-serve and still support Wonderlocity at no extra cost.")]
 plan_fhtml, plan_fsch = faq_block(plan_faqs)
-plan_body = ('<p class="answer">Working with me is free to start: send your dates and budget, and you get a draft itinerary within 24 hours, booked through my WorldVia host network, often at rates you will not find online.</p>'
+plan_body = ('<p class="answer">Working with me is free to start: send your dates and budget, and you get a draft itinerary within 1-2 business days, booked through my WorldVia host network, often at rates you will not find online.</p>'
  '<div class="prose">'
  '<h2>How planning works</h2>'
  '<p>It is four simple steps, and you can stop at any point with no obligation.</p>'
  '<ul>'
  '<li>You share your dates, budget, and the kind of trip you want, through the contact form.</li>'
- '<li>I send a draft itinerary with real price ranges within 24 hours.</li>'
+ '<li>I send a draft itinerary with real price ranges within 1-2 business days.</li>'
  '<li>We refine it together until the plan and the budget match.</li>'
  '<li>I book and manage it, and stay on call before and during your trip.</li>'
  '</ul>'
@@ -428,27 +459,38 @@ plan_body = ('<p class="answer">Working with me is free to start: send your date
  '<p>Most leisure trips carry no planning fee, since suppliers pay the commission. For complex, custom, multi-country trips, any planning fee is quoted and agreed before work starts, never a surprise.</p>'
  '</div>'
  + plan_fhtml +
- '<div class="ctaband"><h2>Tell me where you want to go.</h2><a class="btn btn-gold" href="/contact/">Start a free planning chat</a></div>')
-simple_page("plan","Travel Planning Services | Wonderlocity","Free to start: send your dates and budget and get a draft itinerary in 24 hours, booked through our WorldVia host network. Most leisure trips have no planning fee.","Travel planning services","wl-plan-hero",plan_body,
+ '<div class="ctaband"><h2>Tell me where you want to go.</h2><a class="btn btn-gold" href="/contact/">Get a free quote</a></div>')
+simple_page("plan","Travel Planning Services | Wonderlocity","Free to start: send your dates and budget and get a draft itinerary in 1-2 business days, booked through our WorldVia host network. Most leisure trips have no planning fee.","Travel planning services","wl-plan-hero",plan_body,
  {"@type":"Service","serviceType":"Travel planning and advisory","provider":{"@type":"TravelAgency","name":"Wonderlocity"},"areaServed":"US"})
 # attach FAQ schema to plan via extra graph is omitted for brevity; FAQ visible on page
 
-contact_body = ('<p class="answer">Tell me where you want to go, your rough dates, and a budget, and I will send a draft itinerary within 24 hours. No fee to start, no obligation.</p>'
+contact_body = ('<p class="answer">Tell me where you want to go, your rough dates and a budget, and I will send a draft itinerary within 1-2 business days. No fee to start, no obligation.</p>'
+ '<p id="qfrom" class="disc" style="display:none"></p>'
  '<form class="prose" action="https://formspree.io/f/xjywleby" method="POST">'
- '<input type="hidden" name="_subject" value="New Wonderlocity planning request">'
+ '<input type="hidden" name="_subject" value="New Wonderlocity quote request">'
+ '<input type="hidden" name="came_from_page" id="came_from">'
  '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">'
- '<div class="row2"><div class="field"><label>Your name</label><input name="name" required></div>'
- '<div class="field"><label>Email</label><input type="email" name="email" required></div></div>'
- '<div class="row2"><div class="field"><label>Destination or trip type</label><input name="destination" placeholder="Punta Cana, Maldives, Disney, not sure yet"></div>'
- '<div class="field"><label>Rough budget</label><input name="budget" placeholder="e.g. $5,000 for two"></div></div>'
- '<div class="row2"><div class="field"><label>Approx travel dates</label><input name="dates" placeholder="e.g. early October, 7 nights"></div>'
- '<div class="field"><label>Travelers</label><input name="travelers" placeholder="2 adults, 2 kids"></div></div>'
- '<div class="field"><label>Anything else</label><textarea name="message" rows="4" placeholder="Tell me what matters most for this trip"></textarea></div>'
- '<button class="btn btn-gold" type="submit">Send and get my draft</button>'
- '<p class="disc">I read every request personally and reply within 24 hours. No fee to start, no obligation.</p>'
- '</form>')
-simple_page("contact","Contact Wonderlocity | Free Planning Chat","Send your dates and budget and get a draft itinerary within 24 hours. No fee to start, no obligation.","Contact","wl-contact-hero",contact_body,
- {"@type":"ContactPage","name":"Contact Wonderlocity"})
+ '<div class="row2"><div class="field"><label>First name *</label><input name="first_name" required></div>'
+ '<div class="field"><label>Email *</label><input type="email" name="email" required></div></div>'
+ '<div class="row2"><div class="field"><label>Type of vacation *</label><select name="vacation_type" required><option value="">Choose one</option><option>Cruise</option><option>All-inclusive resort</option><option>Disney or Orlando family trip</option><option>Honeymoon or romantic trip</option><option>Other or not sure yet</option></select></div>'
+ '<div class="field"><label>Phone (optional)</label><input name="phone" type="tel"></div></div>'
+ '<div class="row2"><div class="field"><label>Preferred cruise line (optional)</label><input name="cruise_line" placeholder="e.g. MSC, Carnival"></div>'
+ '<div class="field"><label>Departure port (optional)</label><input name="departure_port" placeholder="Norfolk, Miami, Port Canaveral"></div></div>'
+ '<div class="row2"><div class="field"><label>Travel dates (optional)</label><input name="dates" placeholder="e.g. June 2027, 7 nights"></div>'
+ '<div class="field"><label>Are your dates flexible?</label><select name="flexible_dates"><option>Not sure</option><option>Yes</option><option>No</option></select></div></div>'
+ '<div class="row2"><div class="field"><label>Adults *</label><input name="adults" type="number" min="1" required placeholder="2"></div>'
+ '<div class="field"><label>Children (optional)</label><input name="children" type="number" min="0" placeholder="0"></div></div>'
+ '<div class="row2"><div class="field"><label>Children\'s ages (optional)</label><input name="children_ages" placeholder="e.g. 4 and 9"></div>'
+ '<div class="field"><label>Estimated total budget (optional)</label><input name="budget" placeholder="e.g. $5,000 for two"></div></div>'
+ '<div class="field"><label>Preferred contact method *</label><select name="contact_method" required><option value="">Choose one</option><option>Email</option><option>Phone call</option><option>Text message</option></select></div>'
+ '<div class="field"><label>Anything else I should know? (optional)</label><textarea name="message" rows="4" placeholder="Tell me what matters most for this trip"></textarea></div>'
+ '<button class="btn btn-gold" type="submit">Get my free quote</button>'
+ '<p class="disc">I read every request personally and reply within 1-2 business days. No fee to start, no obligation. See our <a href="/privacy/">privacy policy</a>.</p>'
+ '</form>'
+ '<script>(function(){try{var p=new URLSearchParams(location.search).get("from");if(!p)return;var t=p.replace(/[^a-z0-9-]/gi,"").replace(/-/g," ");var f=document.getElementById("came_from");if(f)f.value=p;var n=document.getElementById("qfrom");if(n){n.textContent="You are asking about: "+t;n.style.display="block";}}catch(e){}})();</script>')
+simple_page("contact","Request a Free Vacation Quote | Wonderlocity","Tell me your dates, budget and travelers and get a free vacation quote within 1-2 business days. No fee to start, no obligation.","Request a Free Vacation Quote","wl-contact-hero",contact_body,
+ {"@type":"ContactPage","name":"Request a Free Vacation Quote"})
+
 
 disclosure_body = ('<p class="answer">Wonderlocity earns money through affiliate links and travel commissions, and it never costs you more.</p>'
  '<div class="prose">'
@@ -516,7 +558,11 @@ def render_tokens(h):
 def rich_page(path, canonical, crumb_items, h1, seed, title, desc, answer, prose_html, faqs, extra_nodes, related, affiliate_dest):
     body = phero(seed, crumb_items, h1) + '<section class="section"><div class="narrow">'
     body += '<p class="answer">'+answer+'</p>'
-    body += '<div class="prose">'+render_tokens(prose_html)+'</div>'
+    body += '<p class="updated">Last updated: December 2026'+(' &middot; Prices are examples and change with sailing date and availability.' if '$' in prose_html else '')+'</p>'
+    _parts = prose_html.split('<h2>')
+    if len(_parts) > 4:
+        prose_html = '<h2>'.join(_parts[:3]) + '<!--CTA--><h2>' + '<h2>'.join(_parts[3:])
+    body += '<div class="prose">'+render_tokens(prose_html).replace('<!--CTA-->', QUOTE_CTA)+'</div>'
     if affiliate_dest:
         body += cruise_panel() if 'cruise' in affiliate_dest.lower() else affiliate_panel(affiliate_dest)
     graph = [breadcrumb_schema(crumb_items)]
@@ -557,7 +603,7 @@ def article_node(headline, desc, url):
 rich_page("trip-types/all-inclusive/index.html","https://wonderlocity.com/trip-types/all-inclusive/",
  [("Home","/"),("Trip types","/trip-types/"),("All-inclusive",None)],"All-inclusive vacations","wl-ai-hero",
  "All-Inclusive Vacations 2026: Costs, Best Resorts, Who They Suit | Wonderlocity",
- "What an all-inclusive week costs in 2026, who they suit, and the best-value destinations. Free itinerary draft in 24 hours.",
+ "What an all-inclusive week costs in 2026, who they suit, and the best-value destinations. Free itinerary draft in 1-2 business days.",
  "An all-inclusive week bundles flights, hotel, food, and drinks into one price, and in 2026 it runs $1,200 - $3,500 per person depending on the destination and resort tier.",
  "<p>All-inclusive is the simplest way to take a beach week without watching a tab. You pay once, then eat, drink, and relax. It suits couples who want zero decisions, families who like predictable costs, and first-time international travelers who want everything handled.</p>"
  "<h2>Who it is for</h2><p>Anyone who values a fixed budget and an easy week over flexibility. If you plan to eat off-resort most nights or move around a lot, a regular hotel may serve you better.</p>"
@@ -573,7 +619,7 @@ rich_page("trip-types/all-inclusive/index.html","https://wonderlocity.com/trip-t
 rich_page("trip-types/honeymoon/index.html","https://wonderlocity.com/trip-types/honeymoon/",
  [("Home","/"),("Trip types","/trip-types/"),("Honeymoon",None)],"Honeymoons","wl-hm-hero",
  "Honeymoon Costs 2026: Maldives to the Caribbean | Wonderlocity",
- "What a honeymoon costs in 2026 by destination, where to splurge, and where to save. Free itinerary draft in 24 hours.",
+ "What a honeymoon costs in 2026 by destination, where to splurge, and where to save. Free itinerary draft in 1-2 business days.",
  "A 7-night honeymoon in 2026 ranges from $3,000 to $12,000 per couple, with the Maldives, Bora Bora, and Santorini at the top, and the Caribbean and Mexico offering the best value.",
  "<p>A honeymoon is the one trip worth getting right, and the budget swing is huge. The destination sets the floor, the resort sets the ceiling, and a few smart choices on timing and transfers decide where you land.</p>"
  "<h2>Where to splurge</h2><p>Spend on the room and the view. An overwater villa or a caldera-edge suite is the memory. Skip the extras that photograph well but add little.</p>"
@@ -589,7 +635,7 @@ rich_page("trip-types/honeymoon/index.html","https://wonderlocity.com/trip-types
 rich_page("trip-types/cruise/index.html","https://wonderlocity.com/trip-types/cruise/",
  [("Home","/"),("Trip types","/trip-types/"),("Cruises",None)],"Cruises","wl-cr-hero",
  "Caribbean Cruise Cost 2026: What a Week Really Costs | Wonderlocity",
- "What a 7-night Caribbean cruise costs in 2026, plus the extras first-timers miss. Free planning help in 24 hours.",
+ "What a 7-night Caribbean cruise costs in 2026, plus the extras first-timers miss. Free planning help in 1-2 business days.",
  "A 7-night Caribbean cruise in 2026 starts from about $700 per person, covering the cabin, meals, and entertainment, before flights, excursions, gratuities, and drinks.",
  "<p>A cruise is the most all-in-one trip there is, but the sticker price is only part of the story. The cabin fare is the start, and the extras decide what you really spend.</p>"
  "<h2>What is included</h2><p>Your cabin, main dining, most entertainment, and getting between ports. That alone is strong value, especially for first-timers and multi-generation groups.</p>"
@@ -605,7 +651,7 @@ rich_page("trip-types/cruise/index.html","https://wonderlocity.com/trip-types/cr
 rich_page("trip-types/family/index.html","https://wonderlocity.com/trip-types/family/",
  [("Home","/"),("Trip types","/trip-types/"),("Family",None)],"Family vacations","wl-fm-hero",
  "Family Vacation Costs 2026: Beaches and Disney | Wonderlocity",
- "What a family vacation costs in 2026, from all-inclusive beaches to Disney, and where families actually save. Free itinerary draft in 24 hours.",
+ "What a family vacation costs in 2026, from all-inclusive beaches to Disney, and where families actually save. Free itinerary draft in 1-2 business days.",
  "A week-long family vacation in 2026 typically costs $3,500 - $8,000 for a family of four, with all-inclusive beaches and Orlando the most popular picks.",
  "<p>Family trips live or die on logistics, and the budget hinges on a few big choices: drive or fly, all-inclusive or theme park, and how many paid days you really need.</p>"
  "<h2>All-inclusive beaches</h2><p>The lowest-stress family week. Kids clubs, pools, and food included means fewer decisions and a known total. Punta Cana, Cancun, and the Riviera Maya lead for value.</p>"
@@ -703,7 +749,7 @@ rich_page("guides/cancun-travel-cost/index.html","https://wonderlocity.com/guide
 rich_page("guides/punta-cana-best-resorts/index.html","https://wonderlocity.com/guides/punta-cana-best-resorts/",
  [("Home","/"),("Travel guides","/guides/"),("Punta Cana adults-only resorts",None)],"The best adults-only all-inclusive resorts in Punta Cana for 2026","wl-g5-hero",
  "Best Adults-Only All-Inclusive Resorts in Punta Cana 2026 | Wonderlocity",
- "The best adults-only all-inclusive resorts in Punta Cana by area, with real 2026 prices. An adults-only week runs $1,800 to $4,000 per person. Free itinerary draft in 24 hours.",
+ "The best adults-only all-inclusive resorts in Punta Cana by area, with real 2026 prices. An adults-only week runs $1,800 to $4,000 per person. Free itinerary draft in 1-2 business days.",
  "The best adults-only all-inclusive resorts in Punta Cana sit in three areas, Bavaro for lively value, Cap Cana for upscale calm, and Uvero Alto for secluded luxury, and an adults-only week runs $1,800 - $4,000 per person in 2026 including round-trip US flights, the resort, and all food and drinks.",
  "<p>Punta Cana has one of the deepest adults-only markets in the Caribbean, so the hard part is not finding a good resort, it is matching the right one to the trip you want. The honest way to choose is by area and by vibe, since that shapes your week far more than the brand on the gate. Here is how the adults-only scene breaks down, with prices up front.</p>"
  "<h2>How much an adults-only week costs</h2><p>Adults-only resorts in Punta Cana command a premium over the family all-inclusive rate, usually a few hundred dollars per person for the same week, in exchange for quieter pools, better restaurants, and a calmer feel. For a 7-night week with round-trip US flights, here is the 2026 range by area.</p><table class='costtable'>"
@@ -1783,7 +1829,7 @@ def _cf_build():
       '<p class="note">Double occupancy. Listed fares range from about $390 to $1,505, depending on length and date.</p>'
       '<ul><li><span>Ship</span>Carnival Mardi Gras</li><li><span>Homeport</span>Port Canaveral</li><li><span>Length</span>4 to 7 nights</li><li><span>Goes to</span>Bahamas &amp; Caribbean</li><li><span>Parking</span>$20 per day + tax</li></ul>'
       '<a class="btn btn-green" href="/contact/">Get this cruise priced</a></div>'
-      '<div class="cf-card alt"><h3>Flying into Orlando?</h3><p>The port is about 45 minutes from the airport. I can plan the cruise and the park days together.</p><a class="btn btn-gold" href="/contact/">Start a free planning chat</a></div></aside></div>')
+      '<div class="cf-card alt"><h3>Flying into Orlando?</h3><p>The port is about 45 minutes from the airport. I can plan the cruise and the park days together.</p><a class="btn btn-gold" href="/contact/">Get a free quote</a></div></aside></div>')
     cards = [("4","nights","mardi-gras-front","Short Bahamas cruise",["Celebration Key","Half Moon Cay"],"Two private Carnival ports and nothing else, a good first cruise.","First sailing May 27, 2027"),
              ("5","nights","paddleboard","Bahamas with Nassau",["Celebration Key","Half Moon Cay","Nassau"],"The four-night route plus a stop in Nassau.","First sailing May 22, 2027"),
              ("7","nights","amber-cove","Week-long Caribbean",["Nassau","Half Moon Cay","Amber Cove","Celebration Key"],"A late November 2026 sailing visits these ports. More ports in the Caribbean follow in 2027.","Sailings May 1, 8, and 15, 2027")]
@@ -1854,7 +1900,7 @@ def cf_page(c):
     h += '<aside class="cf-side"><div class="cf-card"><p class="from">Fares from</p><p class="price">'+c["price"]+' <small>per person</small></p><p class="note">'+c["price_note"]+'</p><ul>'
     h += "".join('<li><span>'+a+'</span>'+b+'</li>' for a,b in c["side"])
     h += '</ul><a class="btn btn-green" href="/contact/">Get this cruise priced</a></div>'
-    h += '<div class="cf-card alt"><h3>'+c["alt_h"]+'</h3><p>'+c["alt_p"]+'</p><a class="btn btn-gold" href="/contact/">Start a free planning chat</a></div></aside></div>'
+    h += '<div class="cf-card alt"><h3>'+c["alt_h"]+'</h3><p>'+c["alt_p"]+'</p><a class="btn btn-gold" href="/contact/">Get a free quote</a></div></aside></div>'
     cards = c["cards"]
     h += '<section class="cf-itin" id="itineraries"><div class="wrap"><h2>'+c["itin_h"]+'</h2><p class="sub">'+c["itin_sub"]+'</p><div class="cf-cards c'+str(len(cards))+'">'
     for n,u,ph,tag,ports,desc,when in cards:
@@ -2168,14 +2214,14 @@ STORY_JS = """<script>
 (function(){
 var grid=document.getElementById('fgrid');if(!grid)return;
 var cards=[].slice.call(grid.children),btn=document.getElementById('fmore'),chips=[].slice.call(document.querySelectorAll('.fchips button'));
-var filter='all',limit=9,STEP=9;
+var filter='all',limit=6,STEP=6;
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'}):null;
 function match(c){return filter==='all'||(' '+c.getAttribute('data-cat')+' ').indexOf(' '+filter+' ')>-1;}
 function render(){var shown=0,total=0,delay=0;
 cards.forEach(function(c){if(match(c)){total++;if(shown<limit){c.hidden=false;shown++;
 if(io&&!c.classList.contains('in')){c.style.transitionDelay=(delay%3)*90+'ms';delay++;io.observe(c);}else{c.classList.add('in');}}else{c.hidden=true;}}else{c.hidden=true;}});
 btn.style.display=(shown<total)?'':'none';}
-chips.forEach(function(b){b.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('on');});b.classList.add('on');filter=b.getAttribute('data-f');limit=9;render();});});
+chips.forEach(function(b){b.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('on');});b.classList.add('on');filter=b.getAttribute('data-f');limit=6;render();});});
 btn.addEventListener('click',function(){limit+=STEP;render();});
 render();
 })();
