@@ -36,7 +36,7 @@ rich_page("essentials/cancun-all-inclusive-packing-list/index.html","https://won
  "<li><strong>A credit card with no foreign transaction fee</strong> and a debit card as a backup.</li>"
  "<li><strong>Small bills.</strong> US dollars in ones and fives are handy for tips, even though prices outside the resort may be in pesos.</li>"
  "<li><strong>Travel insurance details</strong> and the number to call.</li></ul>"
- "{{FIG|mx-cancun-kite|Kite flying over a Cancun beach with white sand and turquoise water}}"
+ "{{FIG|mx-cancun-kite|Aerial view of Cancun hotels along the beach and the turquoise Caribbean}}"
  "<h2>Beach and pool</h2>"
  "<ul><li><strong>Two or three swimsuits</strong>, so one is always dry.</li>"
  "<li><strong>Water shoes.</strong> Useful for rocky entries, cenotes and snorkeling.</li>"
@@ -126,7 +126,7 @@ rich_page("guides/things-to-know-before-going-to-cancun/index.html","https://won
 # 3. 3 days in Cancun itinerary
 # ---------------------------------------------------------------------------
 rich_page("guides/3-days-in-cancun-itinerary/index.html","https://wonderlocity.com/guides/3-days-in-cancun-itinerary/",
- _TP_CR+[("3 days in Cancun",None)],"3 Days in Cancun: What to Do","mx-chichen",
+ _TP_CR+[("3 days in Cancun",None)],"3 Days in Cancun: What to Do","mx-cancun-aerial",
  "3 Days in Cancun: A Simple Itinerary | Wonderlocity",
  "A relaxed 3-day Cancun plan: a beach day, Isla Mujeres by ferry and a Chichen Itza and cenote day trip, with tips on timing and booking.",
  "In three days in Cancun, spend day one on the beach and Hotel Zone, day two on Isla Mujeres by ferry, and day three on a Chichen Itza and cenote day trip. It balances rest and sightseeing, and it works for couples, friends and families with older kids.",
@@ -134,10 +134,10 @@ rich_page("guides/3-days-in-cancun-itinerary/index.html","https://wonderlocity.c
  "<p>Three days is enough to see the best of Cancun without rushing. This plan puts the easy beach day first, while you shake off the travel, then adds one island day and one big excursion. Swap the order if your flights make a different day easier.</p>"
  "<h2>Day 1: Beach and the Hotel Zone</h2>"
  "<p>Keep the first day simple. Settle in, swim and eat at the resort. If you have energy, walk or take a short ride to the Hotel Zone's public beaches and the viewpoint near Punta Cancun in the late afternoon. Book dinner at one of the resort's a-la-carte restaurants early, since popular ones fill up.</p>"
- "{{FIG|mx-cancun-kite|Wide white sand and turquoise water on a Cancun beach}}"
+ "{{FIG|mx-cancun-kite|Aerial view of the Cancun beach with resorts and turquoise water}}"
  "<h2>Day 2: Isla Mujeres</h2>"
  "<p>Take a ferry from Cancun to Isla Mujeres, which is a short ride across the bay. Rent a golf cart to see the island, swim at calm, shallow Playa Norte, and have lunch in town. Many resorts and tour companies also sell boat tours with snorkeling that include the island. Start early to avoid the midday crowd, and return by late afternoon.</p>"
- "{{FIG|mx-isla|Swimmers on a calm beach on Isla Mujeres}}"
+ "{{FIG|mx-isla|Aerial view of Isla Mujeres surrounded by turquoise water}}"
  "<h2>Day 3: Chichen Itza and a cenote</h2>"
  "<p>Chichen Itza is the famous Maya ruin in the Yucatan jungle, roughly two to two and a half hours from Cancun each way, so this is a full day. Most tours combine the ruins with a swim in a cenote and lunch. Bring reef-safe sunscreen, a hat, water and cash for small purchases. Book a reputable tour ahead, because places go fast in the high season.</p>"
  "{{FIG|mx-chichen|The stepped pyramid at Chichen Itza under a blue sky}}"
