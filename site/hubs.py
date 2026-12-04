@@ -38,7 +38,7 @@ def _hub(path, crumb_items, h1, hero, title, desc, intro, arts, nav, here):
     body += '<div class="hubnav">'+''.join('<a href="'+u+'"'+(' class="on"' if u==here else '')+'>'+n+'</a>' for n,u in nav)+'</div>'
     body += '<p class="sub" style="max-width:62ch;color:var(--muted);margin-bottom:28px">'+intro+'</p>'
     body += '<div class="hubgrid">'+''.join(_story_card(a) for a in arts)+'</div>'
-    body += ('<p style="margin-top:36px">Want help choosing? <a href="/contact/"><b>Send me your dates and budget</b></a> and I will come back with a free draft plan within 24 hours.</p>')
+    body += ('<p style="margin-top:36px">Want help choosing? <a href="/contact/"><b>Send me your dates and budget</b></a> and I will come back with a free draft plan within 1-2 business days.</p>')
     body += '</div></section>'
     schema = {"@context":"https://schema.org","@graph":[breadcrumb_schema(crumb_items)]}
     open_path = os.path.join(ROOT,path); os.makedirs(os.path.dirname(open_path),exist_ok=True)
