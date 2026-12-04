@@ -69,13 +69,13 @@ def img_url(seed, w, h):
 
 _UB = "https://images.unsplash.com/photo-%s?fm=jpg&q=80&fit=crop"
 REAL_IMAGES.update({
-    "mx-cancun-aerial": _UB % "1630252421399-ddde79af47b3",
-    "mx-cancun-kite":   _UB % "1642789171576-0a9a23aba1be",
-    "mx-isla":          _UB % "1752508653441-fbaf5f5ac8b0",
-    "mx-tulum-beach":   _UB % "1610565094701-ddfce4af14b5",
-    "mx-tulum-ruins":   _UB % "1709069197630-ab08b5fa0e27",
+    "mx-cancun-aerial": "/img/mx/cancun-aerial.jpg",
+    "mx-cancun-kite":   "/img/mx/cancun-aerial2.jpg",
+    "mx-isla":          "/img/mx/isla-aerial.jpg",
+    "mx-tulum-beach":   "/img/mx/tulum-beach.jpg",
+    "mx-tulum-ruins":   "/img/mx/tulum-ruins.jpg",
     "mx-cenote":        _UB % "1532449637670-ba23a300b8ff",
-    "mx-chichen":       _UB % "1768131816003-c67d61ecc448",
+    "mx-chichen":       "/img/mx/chichen.jpg",
     "mx-cabo":          _UB % "1728330206097-badb4a075419",
     "mx-playa":         _UB % "1640617547924-a7effcfec775",
     "cr-ship-sunset":   _UB % "1764334321119-22e12fccb6ff",
