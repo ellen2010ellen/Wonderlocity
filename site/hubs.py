@@ -22,7 +22,7 @@ def _is_msc(k): return k.startswith("cruises/msc-")
 def _is_roy(k): return k.startswith("cruises/") and not k.startswith("cruises/celebrity") and any(x in k for x in _ROY)
 def _is_cel(k): return k.startswith("cruises/celebrity-")
 def _is_car(k): return k.startswith("cruises/carnival-")
-def _is_bah(k): return k in ("cruises/perfect-day-at-cococay-guide","cruises/utopia-of-the-seas-from-port-canaveral","cruises/utopia-of-the-seas-restaurants-and-bars","cruises/star-of-the-seas-from-port-canaveral","cruises/msc-seashore-from-port-canaveral","cruises/msc-seashore-restaurants-bars-nightlife","cruises/royal-caribbean-thrill-island-surfside-guide")
+def _is_bah(k): return k in ("guides/bimini-bahamas-cruise-port-guide","cruises/perfect-day-at-cococay-guide","cruises/utopia-of-the-seas-from-port-canaveral","cruises/utopia-of-the-seas-restaurants-and-bars","cruises/star-of-the-seas-from-port-canaveral","cruises/msc-seashore-from-port-canaveral","cruises/msc-seashore-restaurants-bars-nightlife","cruises/royal-caribbean-thrill-island-surfside-guide")
 def _is_alaska(k): return "alaska" in k
 _MEX = ("guides/where-to-go-in-mexico-first-time","guides/cancun-vs-playa-del-carmen-vs-tulum","guides/best-time-to-visit-cancun-riviera-maya","guides/best-beaches-in-mexico","guides/cancun-travel-cost","guides/things-to-know-before-going-to-cancun","guides/3-days-in-cancun-itinerary","essentials/cancun-all-inclusive-packing-list")
 def _is_mex(k): return k in _MEX
