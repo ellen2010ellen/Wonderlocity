@@ -1174,7 +1174,9 @@ listing_page("guides/index.html","https://wonderlocity.com/guides/",
   ("10 things to know before going to Cancun","/guides/things-to-know-before-going-to-cancun/","mx-isla","","Passport, water, transfers, money, tips, seasons and safety."),
   ("3 days in Cancun","/guides/3-days-in-cancun-itinerary/","mx-chichen","","A relaxed plan with a beach day, Isla Mujeres and Chichen Itza."),
   ("15 cruise tips for first-timers","/guides/cruise-tips-for-first-timers/","cr-ut-aerial","","What to know about booking, cabins, drinks, ports and boarding day."),
-  ("Bimini, Bahamas cruise port guide","/guides/bimini-bahamas-cruise-port-guide/","bm-sunset","","How the port works, what to do, a short history and where to stay.")])
+  ("Bimini, Bahamas cruise port guide","/guides/bimini-bahamas-cruise-port-guide/","bm-sunset","","How the port works, what to do, a short history and where to stay."),
+  ("Nassau in 2 to 3 hours","/guides/nassau-cruise-port-walking-plan/","ns-lighthouse","","A walking plan from the cruise port: Queen's Staircase, pirates, shops and the beach."),
+  ("Best beaches in Nassau for cruise passengers","/guides/best-beaches-in-nassau-for-cruise-passengers/","ns-beach-hero","","Junkanoo Beach, Cable Beach, Cabbage Beach and how to get to each.")])
 
 listing_page("essentials/index.html","https://wonderlocity.com/essentials/",
  [("Home","/"),("Travel essentials",None)],"Travel essentials","wl-ess-hero",
@@ -2080,6 +2082,7 @@ exec(compile(open(os.path.join(ROOT,'mex_articles.py'),encoding='utf-8').read(),
 exec(compile(open(os.path.join(ROOT,'cp_articles.py'),encoding='utf-8').read(),'cp_articles.py','exec'))
 exec(compile(open(os.path.join(ROOT,'tips_articles.py'),encoding='utf-8').read(),'tips_articles.py','exec'))
 exec(compile(open(os.path.join(ROOT,'bimini_articles.py'),encoding='utf-8').read(),'bimini_articles.py','exec'))
+exec(compile(open(os.path.join(ROOT,'nassau_articles.py'),encoding='utf-8').read(),'nassau_articles.py','exec'))
 
 # ===== Family hub + homepage story feed (added Nov 2026) =====
 import glob as _g2, re as _r2, html as _h2
@@ -2148,6 +2151,8 @@ FEED_META = {
  "guides/3-days-in-cancun-itinerary":("Mexico","beach family"),
  "guides/cruise-tips-for-first-timers":("Cruises","cruises family"),
  "guides/bimini-bahamas-cruise-port-guide":("Cruises","cruises family"),
+ "guides/nassau-cruise-port-walking-plan":("Cruises","cruises family"),
+ "guides/best-beaches-in-nassau-for-cruise-passengers":("Cruises","cruises family"),
  "essentials/cancun-all-inclusive-packing-list":("Mexico","beach family"),
  "guides/punta-cana-best-resorts":("Beach and resorts","beach"),
  "guides/cancun-vs-punta-cana-vs-nassau":("Beach and resorts","beach"),
@@ -2160,7 +2165,7 @@ FEED_META = {
  "destinations/punta-cana":("Destination","beach family"),
  "destinations/orlando":("Destination","family"),
 }
-FEED_ORDER = ["guides/bimini-bahamas-cruise-port-guide","cruises/celebrity-xcel-caribbean-from-miami-2026-2027","cruises/celebrity-xcel-ship-guide","cruises/celebrity-edge-alaska-2027-from-seattle","cruises/celebrity-edge-ship-guide","guides/how-much-does-a-cruise-really-cost","guides/where-to-go-in-mexico-first-time","guides/best-time-to-visit-cancun-riviera-maya","guides/inside-vs-ocean-view-vs-balcony-cruise-cabin","guides/are-cruise-drink-packages-worth-it","guides/documents-you-need-for-a-cruise","guides/things-to-know-before-going-to-cancun","guides/3-days-in-cancun-itinerary","guides/cruise-tips-for-first-timers","essentials/cancun-all-inclusive-packing-list","cruises/perfect-day-at-cococay-guide","cruises/icon-of-the-seas-from-miami","cruises/utopia-of-the-seas-from-port-canaveral","cruises/royal-caribbean-alaska-cruises-2027","cruises/msc-world-america-from-miami","cruises/star-of-the-seas-from-port-canaveral","cruises/msc-seashore-from-port-canaveral","cruises/carnival-celebration-from-miami","cruises/msc-seaside-from-miami","cruises/carnival-horizon-from-miami","cruises/msc-yacht-club-guide","cruises/msc-world-america-cabins-and-suites","cruises/msc-world-america-dining-and-kids","cruises/msc-seashore-restaurants-bars-nightlife","cruises/carnival-mardi-gras-from-port-canaveral","cruises/cruises-from-orlando-port-canaveral","cruises/cruises-from-miami","cruises/port-canaveral-vs-miami","cruises/best-cruises-from-florida-for-families","cruises/disney-cruise-from-port-canaveral","guides/orlando-with-kids-without-theme-parks","guides/best-beaches-near-orlando-for-families",
+FEED_ORDER = ["guides/nassau-cruise-port-walking-plan","guides/best-beaches-in-nassau-for-cruise-passengers","guides/bimini-bahamas-cruise-port-guide","cruises/celebrity-xcel-caribbean-from-miami-2026-2027","cruises/celebrity-xcel-ship-guide","cruises/celebrity-edge-alaska-2027-from-seattle","cruises/celebrity-edge-ship-guide","guides/how-much-does-a-cruise-really-cost","guides/where-to-go-in-mexico-first-time","guides/best-time-to-visit-cancun-riviera-maya","guides/inside-vs-ocean-view-vs-balcony-cruise-cabin","guides/are-cruise-drink-packages-worth-it","guides/documents-you-need-for-a-cruise","guides/things-to-know-before-going-to-cancun","guides/3-days-in-cancun-itinerary","guides/cruise-tips-for-first-timers","essentials/cancun-all-inclusive-packing-list","cruises/perfect-day-at-cococay-guide","cruises/icon-of-the-seas-from-miami","cruises/utopia-of-the-seas-from-port-canaveral","cruises/royal-caribbean-alaska-cruises-2027","cruises/msc-world-america-from-miami","cruises/star-of-the-seas-from-port-canaveral","cruises/msc-seashore-from-port-canaveral","cruises/carnival-celebration-from-miami","cruises/msc-seaside-from-miami","cruises/carnival-horizon-from-miami","cruises/msc-yacht-club-guide","cruises/msc-world-america-cabins-and-suites","cruises/msc-world-america-dining-and-kids","cruises/msc-seashore-restaurants-bars-nightlife","cruises/carnival-mardi-gras-from-port-canaveral","cruises/cruises-from-orlando-port-canaveral","cruises/cruises-from-miami","cruises/port-canaveral-vs-miami","cruises/best-cruises-from-florida-for-families","cruises/disney-cruise-from-port-canaveral","guides/orlando-with-kids-without-theme-parks","guides/best-beaches-near-orlando-for-families",
  "guides/things-to-do-with-kids-virginia-beach","cruises/carnival-from-norfolk-with-kids","essentials/family-cruise-packing-list","guides/road-trip-virginia-beach-to-orlando-with-kids","guides/disney-vs-universal-kids-6-12",
  "cruises/carnival-cruise-line-review","guides/disney-or-universal-toddlers","guides/caribbean-family-resorts",
  "cruises/carnival-caribbean-itineraries","guides/williamsburg-weekend","guides/italy-10-day-itinerary","guides/orlando-on-a-budget",
