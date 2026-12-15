@@ -1092,6 +1092,32 @@ page("resources/cruise-essentials-kit/index.html","Free Cruise Packing and Docum
  "Free printable cruise checklist: packing list, documents and embarkation day, carry-on and first-day essentials. Instant PDF by email.",
  "https://wonderlocity.com" + KIT_URL, _kit_body, _kit_schema)
 
+# ---- Cruise Essentials Kit download page (noindex, linked from the welcome email) ----
+KIT_PDF = "/files/wonderlocity-cruise-essentials-kit.pdf"
+KIT_DL_URL = KIT_URL + "download/"
+_dl_body = ('<section class="phero" style="background-image:url(\'/img/nassau/nassau-palms-ship.jpg\')"><div class="wrap inner"><h1>Your Cruise Essentials Kit is ready</h1></div></section>'
+ '<section class="section"><div class="narrow"><p class="answer">Thank you for joining Wonderlocity. Your 3-page printable kit is below: a packing checklist, a documents and embarkation checklist, and a carry-on and first-day list.</p>'
+ '<div class="kitbox"><img src="/img/kit/cruise-essentials-kit-preview.jpg" alt="Page 1 of the Wonderlocity Cruise Essentials Kit"><div>'
+ '<p class="eyebrow">Free printable &middot; PDF &middot; 3 pages</p><h3>Download your kit</h3>'
+ '<p><a class="btn btn-gold" href="' + KIT_PDF + '" download target="_blank" rel="noopener">Download the PDF</a></p>'
+ '<p class="kitnote">Prints on US Letter paper.</p></div></div>'
+ '<div class="prose"><h2>How to save it</h2>'
+ '<ul><li><strong>iPhone or iPad:</strong> open the PDF, tap the Share icon (a square with an arrow), then choose Save to Files or Print.</li>'
+ '<li><strong>Android:</strong> open the PDF, then tap the download icon or the three-dot menu and choose Download.</li>'
+ '<li><strong>Computer:</strong> open the PDF and press the download icon at the top of the viewer, or Ctrl+S (Cmd+S on a Mac).</li></ul>'
+ '<h2>What to read next</h2><p>The kit links to our longer guides. If you are still choosing or preparing for a sailing, these are the best places to start:</p>'
+ '<ul><li><a href="/essentials/cruise-packing-list/">The full cruise packing list, with reasons for each item</a></li>'
+ '<li><a href="/guides/documents-you-need-for-a-cruise/">Documents you need for a cruise</a></li>'
+ '<li><a href="/guides/how-much-does-a-cruise-really-cost/">How much a cruise really costs</a></li>'
+ '<li><a href="/guides/cruise-tips-for-first-timers/">Cruise tips for first-timers</a></li></ul>'
+ '<p>Rules on documents, luggage and items you may bring differ by cruise line and sailing, so always check your line\'s current requirements. Questions about a trip? <a href="/contact/">Get in touch</a>.</p></div></div></section>')
+page("resources/cruise-essentials-kit/download/index.html","Download Your Cruise Essentials Kit | Wonderlocity",
+ "Download your free Wonderlocity Cruise Essentials Kit: a 3-page printable cruise checklist.",
+ "https://wonderlocity.com" + KIT_DL_URL, _dl_body, None)
+_dlp = os.path.join(ROOT, "resources/cruise-essentials-kit/download/index.html")
+_h = open(_dlp, encoding="utf-8").read().replace('<meta name="viewport"', '<meta name="robots" content="noindex,nofollow"><meta name="viewport"', 1)
+open(_dlp, "w", encoding="utf-8").write(_h)
+
 rich_page("guides/caribbean-family-resorts/index.html","https://wonderlocity.com/guides/caribbean-family-resorts/",
  [("Home","/"),("Travel guides","/guides/"),("Caribbean family resorts",None)],"The best family all-inclusive resorts in the Caribbean for 2026","wl-g16-hero",
  "Best Family All-Inclusive Resorts in the Caribbean 2026 | Wonderlocity",
@@ -2372,6 +2398,8 @@ def _scan_pages():
         d=os.path.dirname(rel)
         url="/"+(d+"/" if d else "")
         html=open(f,encoding="utf-8").read()
+        if 'name="robots" content="noindex' in html:
+            continue
         t=_re.search(r"<title>(.*?)</title>",html,_re.S)
         m=_re.search(r'name="description" content="(.*?)"',html,_re.S)
         out.append((url, t.group(1).strip() if t else "Wonderlocity", m.group(1).strip() if m else ""))
