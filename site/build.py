@@ -239,6 +239,31 @@ def _og_tags(body):
     return ('<meta property="og:type" content="article"><meta property="og:site_name" content="Wonderlocity">'
             '<meta property="og:image" content="' + img + '"><meta name="twitter:image" content="' + img + '">')
 
+ML_SNIPPET = ("<!-- MailerLite Universal --><script>(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])"
+    ".push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})"
+    "(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account', '2871122');</script><!-- End MailerLite Universal -->")
+KIT_FORM = '<div class="ml-embedded" data-form="TYME9e"></div>'
+KIT_URL = "/resources/cruise-essentials-kit/"
+CSS += """
+.kitbox{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:34px;align-items:center;background:#f4efe3;border-radius:20px;padding:30px 34px;margin:34px 0}
+.kitbox img{width:100%;border-radius:10px;box-shadow:0 14px 34px rgba(11,46,79,.22)}
+.kitbox h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:28px;margin:0 0 8px;color:#0b2e4f}
+.kitbox p{margin:0 0 12px}
+.kitbox ul{margin:0 0 14px;padding-left:20px}
+.kitbox .eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#0b7285;font-weight:600;margin-bottom:6px}
+.kitnote{font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:760px){.kitbox{grid-template-columns:1fr;padding:22px}}
+"""
+KIT_BLOCK = ('<section class="section tight"><div class="wrap"><div class="kitbox">'
+    '<a href="' + KIT_URL + '"><img src="/img/kit/cruise-essentials-kit-preview.jpg" alt="Preview of the free Wonderlocity Cruise Essentials Kit PDF" loading="lazy"></a>'
+    '<div><p class="eyebrow">Free printable</p><h3>Cruise Essentials Kit</h3>'
+    '<p>A 3-page checklist for your cruise: what to pack, which documents you need and what to do on boarding day.</p>'
+    '<a class="btn btn-gold" href="' + KIT_URL + '">Get the free checklist</a></div></div></div></section>')
+KIT_PATHS = {"essentials/cruise-packing-list/index.html","essentials/family-cruise-packing-list/index.html",
+    "guides/documents-you-need-for-a-cruise/index.html","guides/how-much-does-a-cruise-really-cost/index.html",
+    "guides/cruise-tips-for-first-timers/index.html","guides/caribbean-cruise-first-timer/index.html",
+    "guides/nassau-cruise-port-walking-plan/index.html","guides/bimini-bahamas-cruise-port-guide/index.html"}
+
 def page(path, title, desc, canonical, body, schema):
     schema_tag = ""
     if schema:
@@ -246,6 +271,7 @@ def page(path, title, desc, canonical, body, schema):
     html = ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
         '<meta name="google-site-verification" content="6oYB1Qeur1OymR2hJIRny9Epsa1kVrJRuJUwttjVbd8" />'
         '<meta name="p:domain_verify" content="83a82c8b4e14b6a733c1ec66b7509cf9"/>'
+        + ML_SNIPPET +
         '<script async src="https://www.googletagmanager.com/gtag/js?id=G-9E9S1ZR477"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9E9S1ZR477");</script>'
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
         "<title>" + title + "</title>"
@@ -260,6 +286,8 @@ def page(path, title, desc, canonical, body, schema):
         "<link href=\"https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap\" rel=\"stylesheet\">"
         "<style>" + CSS + "</style></head><body>"
         + HEADER + body + FOOTER + schema_tag + "</body></html>")
+    if path in KIT_PATHS:
+        html = html.replace('<footer class="site">', KIT_BLOCK + '<footer class="site">', 1)
     if path != "contact/index.html":
         _slug = path.replace("/index.html", "").strip("/") or "home"
         _tag = _slug.split("/")[-1]
@@ -501,7 +529,7 @@ disclosure_body = ('<p class="answer">Wonderlocity earns money through affiliate
 simple_page("disclosure","Affiliate Disclosure | Wonderlocity","How Wonderlocity earns through affiliate links and travel commissions, at no extra cost to you. Our FTC affiliate disclosure.","Affiliate disclosure","wl-disc-hero",disclosure_body)
 
 privacy_body = ('<p class="answer">We collect only what we need to plan your trip and run this site, and we never sell your data.</p>'
- '<div class="prose"><p>This is a starting privacy policy and will be finalized before launch. Wonderlocity collects the details you submit through the contact and newsletter forms, such as your name, email, and trip preferences, to respond to you and send updates you asked for. We use Google Analytics, which uses cookies, to understand which guides are useful and how visitors find the site. It reports aggregated usage and does not tell us who you are. We do not sell your personal information. You can unsubscribe or request deletion at any time by contacting us.</p></div>')
+ '<div class="prose"><p>This is a starting privacy policy and will be finalized before launch. Wonderlocity collects the details you submit through the contact and email signup forms, such as your name, email, and trip preferences, to respond to you and send updates you asked for. If you sign up for a free download or our email list, your email address and first name (if you give it) are stored with our email service provider, MailerLite, which sends our emails. Every email includes an unsubscribe link, and you can ask us to delete your details at any time. We use Google Analytics, which uses cookies, to understand which guides are useful and how visitors find the site. It reports aggregated usage and does not tell us who you are. We do not sell your personal information. You can unsubscribe or request deletion at any time by contacting us.</p></div>')
 simple_page("privacy","Privacy Policy | Wonderlocity","How Wonderlocity collects and uses your information. We never sell your data.","Privacy policy","wl-priv-hero",privacy_body)
 
 terms_body = ('<p class="answer">Wonderlocity provides travel information and advisory services, and the prices shown are estimates for planning.</p>'
@@ -509,7 +537,7 @@ terms_body = ('<p class="answer">Wonderlocity provides travel information and ad
 simple_page("terms","Terms | Wonderlocity","Terms of use for Wonderlocity travel information and advisory services.","Terms","wl-terms-hero",terms_body)
 
 # update sitemap
-urls = ["/","/about/","/plan/","/contact/","/disclosure/","/privacy/","/terms/",
+urls = ["/","/about/","/plan/","/contact/","/disclosure/","/privacy/","/terms/","/resources/cruise-essentials-kit/",
         "/destinations/punta-cana/","/destinations/maldives/","/destinations/orlando/"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
@@ -1029,14 +1057,40 @@ simple_page("deals","Travel Deals | Hotels, Tours, Insurance | Wonderlocity","Th
  {"@type":"CollectionPage","name":"Travel deals"})
 
 # ---- resources / lead magnet ----
-resources_body = ('<p class="answer">Get the free guide: what a week all-inclusive in the Caribbean really costs in 2026, plus the resorts worth the money.</p>'
- '<div class="prose"><p>Join the Wonderlocity list and we will send the cost breakdown straight to your inbox, then a short, useful email every couple of weeks. No spam, unsubscribe anytime.</p>'
- '<form action="#" method="post" onsubmit="return false" style="display:flex;gap:10px;flex-wrap:wrap;max-width:460px">'
- '<input type="email" placeholder="Your email" aria-label="Your email" required style="flex:1;min-width:220px;border:1px solid var(--line);border-radius:40px;padding:13px 18px;font:inherit">'
- '<button class="btn btn-gold" type="submit">Send me the guide</button></form>'
- '<p class="disc">We will connect this to MailerLite free during setup.</p></div>')
-simple_page("resources","Free Travel Resources | Wonderlocity","Free Wonderlocity guides, starting with the real cost of a week all-inclusive in the Caribbean in 2026.","Free resources","wl-res-hero",resources_body,
+resources_body = ('<p class="answer">Free, printable travel tools from a travel advisor. Start with the Cruise Essentials Kit.</p>'
+ '<div class="prose"><p>These are the checklists I wish every first-time cruiser had before boarding day. They are free, and I will add more over time.</p></div>'
+ '<div class="kitbox"><a href="' + KIT_URL + '"><img src="/img/kit/cruise-essentials-kit-preview.jpg" alt="Cruise Essentials Kit preview" loading="lazy"></a>'
+ '<div><p class="eyebrow">Free printable &middot; 3 pages</p><h3>Cruise Essentials Kit</h3>'
+ '<p>A packing checklist, a documents and embarkation checklist, and a carry-on and first-day list in one PDF.</p>'
+ '<a class="btn btn-gold" href="' + KIT_URL + '">Get the free checklist</a></div></div>')
+simple_page("resources","Free Travel Resources | Wonderlocity","Free printable travel checklists from Wonderlocity, starting with the Cruise Essentials Kit for packing, documents and boarding day.","Free resources","wl-res-hero",resources_body,
  {"@type":"CollectionPage","name":"Free resources"})
+
+# ---- Cruise Essentials Kit landing page ----
+_kit_faqs = [
+ ("Is the Cruise Essentials Kit really free?","Yes. Enter your email, confirm your subscription and I will send you the PDF. There is nothing to buy."),
+ ("What is in the kit?","Three printable pages: a cruise packing checklist, a documents and embarkation checklist, and a carry-on and first-day essentials list, with space for your sailing details."),
+ ("Will you send me other emails?","After the kit you will get a short series of practical cruise tips, and then an occasional email with new guides and offers. Every email has an unsubscribe link, and you can leave at any time."),
+ ("Does this replace my cruise line's own rules?","No. Rules on documents, luggage and items you may bring differ by cruise line and sailing, so always check your line's current requirements."),
+ ("Can I print it?","Yes. It is laid out for US Letter paper and prints in a few colors, so it is fine on a home printer.")]
+_kit_faq_html, _kit_faq_schema = faq_block(_kit_faqs)
+_kit_body = ('<section class="phero" style="background-image:url(\'/img/nassau/nassau-palms-ship.jpg\')"><div class="wrap inner"><div class="crumb">'
+ + crumbs([("Home","/"),("Free resources","/resources/"),("Cruise Essentials Kit",None)]) + '</div><h1>Free Cruise Essentials Kit</h1></div></section>'
+ '<section class="section"><div class="narrow"><p class="answer">A 3-page printable checklist for your cruise: what to pack, which documents you need and what to do on boarding day. Free instant download.</p>'
+ '<div class="kitbox"><img src="/img/kit/cruise-essentials-kit-preview.jpg" alt="Page 1 of the Wonderlocity Cruise Essentials Kit: the cruise packing checklist"><div>'
+ '<p class="eyebrow">Free printable</p><h3>Get your copy</h3>' + KIT_FORM +
+ '<p class="kitnote">We email you the PDF after you confirm your subscription. Unsubscribe any time. See our <a href="/privacy/">Privacy Policy</a>.</p></div></div>'
+ '<div class="prose"><h2>What is inside</h2><ul>'
+ '<li><strong>Page 1: Cruise packing checklist.</strong> Clothing, shoes and bags, health and toiletries, and cabin helpers.</li>'
+ '<li><strong>Page 2: Documents and embarkation.</strong> What to bring, what to do before you leave home and a boarding day walk-through.</li>'
+ '<li><strong>Page 3: Carry-on and first-day essentials.</strong> What to keep with you while your suitcase catches up, plus a port-day bag.</li></ul>'
+ '<h2>Who it is for</h2><p>Anyone sailing for the first time, and anyone who always forgets something. I am an independent travel advisor, and these are the questions I get most before boarding day. The kit links to our longer guides on <a href="/essentials/cruise-packing-list/">packing</a>, <a href="/guides/documents-you-need-for-a-cruise/">cruise documents</a> and <a href="/guides/how-much-does-a-cruise-really-cost/">what a cruise really costs</a>.</p>'
+ + _kit_faq_html + '</div></div></section>')
+_kit_schema = {"@context":"https://schema.org","@graph":[breadcrumb_schema([("Home","/"),("Free resources","/resources/"),("Cruise Essentials Kit",None)]),
+ {"@type":"WebPage","name":"Free Cruise Essentials Kit","url":"https://wonderlocity.com" + KIT_URL}, _kit_faq_schema]}
+page("resources/cruise-essentials-kit/index.html","Free Cruise Packing and Documents Checklist (PDF) | Wonderlocity",
+ "Free printable cruise checklist: packing list, documents and embarkation day, carry-on and first-day essentials. Instant PDF by email.",
+ "https://wonderlocity.com" + KIT_URL, _kit_body, _kit_schema)
 
 rich_page("guides/caribbean-family-resorts/index.html","https://wonderlocity.com/guides/caribbean-family-resorts/",
  [("Home","/"),("Travel guides","/guides/"),("Caribbean family resorts",None)],"The best family all-inclusive resorts in the Caribbean for 2026","wl-g16-hero",
@@ -2297,7 +2351,7 @@ page("family/index.html","Family Trips: Theme Parks, Beaches, Cruises and Weeken
 
 
 # ---- rebuild full sitemap ----
-all_urls = ["/","/about/","/plan/","/contact/","/disclosure/","/privacy/","/terms/","/deals/","/resources/",
+all_urls = ["/","/about/","/plan/","/contact/","/disclosure/","/privacy/","/terms/","/resources/cruise-essentials-kit/","/deals/","/resources/",
  "/destinations/","/destinations/punta-cana/","/destinations/maldives/","/destinations/orlando/",
  "/trip-types/","/trip-types/all-inclusive/","/trip-types/honeymoon/","/trip-types/cruise/","/trip-types/family/",
  "/guides/","/guides/all-inclusive-caribbean-cost/","/guides/best-time-to-visit-italy/","/guides/weekend-getaways-from-virginia-beach/","/guides/cancun-travel-cost/","/guides/punta-cana-best-resorts/"]

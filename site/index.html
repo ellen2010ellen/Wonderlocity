@@ -121,7 +121,14 @@ footer ul a:hover{color:#fff}
 .hlink{font-size:15px;color:var(--ink)}.hlink:hover{color:var(--gold)}.m-only{display:none}
 @media(max-width:860px){.hlink{display:none}.nav ul.open .m-only{display:list-item}.brand{font-size:24px}.nav .cta{gap:10px}.nav .cta .btn{white-space:nowrap;padding:10px 16px;font-size:14px}}
 .qcta{padding:28px 30px;border-radius:18px;background:#0b2e4f;color:#fff;text-align:center}.qcta h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:26px;margin:0 0 10px;color:#fff}.qcta p{margin:0 0 16px;color:#dbe7f3;font-size:16.5px;line-height:1.55}.qcta small{display:block;margin-top:10px;color:#9fb6cc;font-size:13px}
+.kitbox{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:34px;align-items:center;background:#f4efe3;border-radius:20px;padding:30px 34px;margin:0 auto;max-width:960px}
+.kitbox img{width:100%;border-radius:10px;box-shadow:0 14px 34px rgba(11,46,79,.22)}
+.kitbox h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:28px;margin:0 0 8px;color:#0b2e4f}
+.kitbox p{margin:0 0 12px}
+.kitbox .eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#0b7285;font-weight:600;margin-bottom:6px}
+@media(max-width:760px){.kitbox{grid-template-columns:1fr;padding:22px}}
 </style>
+<!-- MailerLite Universal --><script>(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account', '2871122');</script><!-- End MailerLite Universal -->
 </head>
 <body>
 <header class="site">
@@ -384,19 +391,11 @@ render();
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="news">
-      <p class="eyebrow">Free guide</p>
-      <h2 style="font-size:30px">All-inclusive Caribbean: what a week really costs in 2026</h2>
-      <p class="sub">Join the list and get the cost breakdown plus the resorts worth the money. No spam, unsubscribe anytime.</p>
-      <form action="#" method="post" onsubmit="return false">
-        <input type="email" placeholder="Your email" aria-label="Your email" required>
-        <button class="btn btn-gold" type="submit">Send me the guide</button>
-      </form>
-    </div>
-  </div>
-</section>
+<section class="section tight"><div class="wrap"><div class="kitbox">
+<a href="/resources/cruise-essentials-kit/"><img src="/img/kit/cruise-essentials-kit-preview.jpg" alt="Preview of the free Wonderlocity Cruise Essentials Kit PDF" loading="lazy"></a>
+<div><p class="eyebrow">Free cruise planning kit</p><h3>Everything you need to prepare for your cruise</h3>
+<p>A 3-page printable checklist: packing, documents and boarding day. Free instant download.</p>
+<a class="btn btn-gold" href="/resources/cruise-essentials-kit/">Get your free checklist</a></div></div></div></section>
 
 <section class="section tight"><div class="wrap"><div class="qcta" style="max-width:820px;margin:0 auto"><h3>Request a free vacation quote</h3><p>Tell me your dates, budget and who is traveling. I will compare your options, explain the total cost and send a draft itinerary within 1-2 business days.</p><a class="btn btn-gold" href="/contact/?from=home">Get my free quote</a><small>No obligation. No pressure.</small></div></div></section>
 
