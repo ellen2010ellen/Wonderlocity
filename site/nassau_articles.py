@@ -156,3 +156,46 @@ rich_page("guides/best-beaches-in-nassau-for-cruise-passengers/index.html","http
   ("Which Nassau beach is best for kids?","Junkanoo Beach is the easiest with children because it is close to the ship and has restrooms and chair rentals. Cable Beach and Saunders Beach are often described as calmer, but they need a ride.")],
  [article_node("Best Beaches in Nassau for Cruise Passengers","Which Nassau beach to pick on a cruise day, with our visit to Junkanoo Beach and getting-there tips.","https://wonderlocity.com/guides/best-beaches-in-nassau-for-cruise-passengers/")],
  _NS_REL,"")
+
+
+# ===== Best shore excursions in Nassau (public info plus our own walking experience) =====
+rich_page("guides/best-shore-excursions-in-nassau/index.html","https://wonderlocity.com/guides/best-shore-excursions-in-nassau/",
+ [("Home","/"),("Travel guides","/guides/"),("Nassau shore excursions",None)],
+ "Best Shore Excursions in Nassau: Which Ones Are Worth It","ns-harbor-aerial",
+ "Best Shore Excursions in Nassau for Cruise Passengers | Wonderlocity",
+ "A practical guide to Nassau shore excursions: Pearl Island, Blue Lagoon, Atlantis, snorkeling and swimming pigs, plus a free walking option we did ourselves.",
+ "Nassau offers three kinds of day: a free walk around downtown, a half-day beach trip by boat, or a big resort or island excursion. We walked it ourselves and it worked well in 2 to 3 hours. If you want a tour, the boat trips to Pearl Island and Blue Lagoon, snorkeling and the Atlantis water park are the usual choices, so check the length against your all-aboard time.",
+ "{{FACTS|Free option=Walk downtown and the Queen's Staircase, 2 to 3 hours;Beach by boat=Pearl Island or Blue Lagoon, about 3 to 5 hours;Water park=Atlantis Aquaventure, about 5 hours;Water activities=Snorkeling and a swimming-pig trip;Typical cost=Roughly $100 to $220 per person for the trips described here, prices change;Our experience=We did the free walk, not the paid tours}}"
+ "<p>Nassau is one of the busiest cruise ports in the Bahamas, and the number of excursions can feel overwhelming. This guide sorts them by what kind of day you want. We should be clear about what is ours and what is not: we walked the port on our own and you can read the full route in our <a href=\"/guides/nassau-cruise-port-walking-plan/\">Nassau walking plan</a>, but we did not take the paid tours below. For those we rely on public excursion listings from cruise lines and booking sites, and we say so each time.</p>"
+ "<h2>Option 1: skip the tour and walk (what we did)</h2>"
+ "<p>If you do not want to go far, the easiest day in Nassau needs no booking. From the pier you can walk to Bay Street, the pastel colonial buildings, the shops, the Queen's Staircase and the pirate museum, and still be back on board with time to spare. We took a 2 to 3 hour loop and it felt relaxed rather than rushed.</p>"
+ "{{FIG|ns-pastel-streets|Left: pastel colonial buildings and shop arcades near Bay Street. Right: a street with a bright mural wall on the way uphill}}"
+ "<p>This is a good choice if you have been to Nassau before, if you are travelling with small children, or if you want to keep the budget low. It also leaves you free to add a short taxi to a beach, which we cover in our <a href=\"/guides/best-beaches-in-nassau-for-cruise-passengers/\">Nassau beaches guide</a>.</p>"
+ "<h2>Option 2: a beach day by boat</h2>"
+ "<p>The most popular paid trips leave the harbour by boat and take you to a small island for a few hours of beach time. Public listings describe a few versions:</p>"
+ "<ul><li><strong>Pearl Island.</strong> A short harbour cruise to a small private island with a beach, usually about 3 to 4 hours in total. Some versions add snorkeling, a cabana, drinks or a barbecue lunch.</li>"
+ "<li><strong>Blue Lagoon Island.</strong> A boat ride of roughly 40 minutes each way, with a beach day of about 5 hours in total. Cruise lines also sell dolphin and stingray encounters from here, and those cost more.</li>"
+ "<li><strong>Swimming pigs.</strong> A boat trip that combines Pig Beach with a snorkel stop and beach time. It is one of the most popular Nassau excursions, and it usually costs more than a plain beach trip.</li></ul>"
+ "{{TIP|Check the whole timeline|Add the walk to the meeting point, the boat ride each way and the time to get back to the ship. A 4-hour trip can use up most of a port day, so book the earliest departure and never one that returns less than an hour before all-aboard.}}"
+ "<h2>Option 3: Atlantis and Paradise Island</h2>"
+ "<p>Atlantis is the huge resort on Paradise Island, and its Aquaventure water park is the headline attraction, with slides, river rides and beaches. Cruise-line listings put the excursion at around 5 hours, so it works best if your ship is in port for a full day. It is a big, busy day and it suits families and anyone who likes water slides more than sightseeing. If you do not want the water park, you can still see parts of the resort on a short island tour.</p>"
+ "<h2>Option 4: snorkeling</h2>"
+ "<p>Several operators run half-day snorkeling cruises to Nassau reefs and wreck sites, and some trips include the movie locations that were filmed in the area. Beverages are often included, and the activity level is described as easy to moderate. If you are a weak swimmer, check the water depth and whether life jackets are provided before you book.</p>"
+ "<h2>Option 5: a guided tour of the island</h2>"
+ "<p>If you want history without the walking, there are island tours by bus that cover the main sights and often include a stop at Atlantis. They are shorter than the boat trips, usually about 2 to 3 hours, and they suit anyone who finds the heat or the hills of downtown difficult.</p>"
+ + VIATOR_NASSAU_TOURS +
+ "<h2>Ship excursion or independent tour?</h2>"
+ "<p>Booking through the cruise line is the easiest option, because the ship waits for the tour if it runs late. Independent tours are often cheaper and can be smaller, but if they return late the ship will not wait. If you book independently, pick a trip that finishes at least an hour before all-aboard, and keep the confirmation on your phone. Also check whether the price includes the port tax, drinks, snorkel gear or a cabana, because these extras differ between operators.</p>"
+ "<h2>How to choose</h2>"
+ "<ul><li><strong>Low budget or short stop:</strong> walk downtown.</li>"
+ "<li><strong>Beach and easy day:</strong> Pearl Island or Blue Lagoon.</li>"
+ "<li><strong>Kids who love water slides:</strong> Atlantis Aquaventure.</li>"
+ "<li><strong>Adventure:</strong> snorkeling or the pig trip.</li>"
+ "<li><strong>Little walking:</strong> a bus tour of the island.</li></ul>",
+ [("What is the best shore excursion in Nassau?","It depends on the day you want. For a beach day, Pearl Island and Blue Lagoon are the most common choices. For a water park, Atlantis Aquaventure. For a free option, walking downtown works well."),
+  ("How long do Nassau excursions take?","Island tours are about 2 to 3 hours. Beach trips are usually 3 to 5 hours including the boat. Atlantis is around 5 hours. Always compare the total time with your all-aboard time."),
+  ("Do I need to book a Nassau excursion in advance?","Popular trips such as Pearl Island, Blue Lagoon and the pig trip can sell out in high season, so book before you sail. You do not need to book anything for a walk downtown."),
+  ("Is it cheaper to book independently?","Often yes, but the ship will not wait for an independent tour. Choose a trip that returns well before all-aboard. Prices change often, so check current rates."),
+  ("Can you do Nassau without an excursion?","Yes. We walked downtown, saw the Queen's Staircase and the pirate museum, and visited the shops in 2 to 3 hours without booking anything.")],
+ [article_node("Best Shore Excursions in Nassau: Which Ones Are Worth It","A practical guide to Nassau shore excursions: beach trips, Atlantis, snorkeling and a free walking option.","https://wonderlocity.com/guides/best-shore-excursions-in-nassau/")],
+ _NS_REL,"")
