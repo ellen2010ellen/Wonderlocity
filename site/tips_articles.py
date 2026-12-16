@@ -114,7 +114,7 @@ rich_page("guides/things-to-know-before-going-to-cancun/index.html","https://won
  "<tr><td>Money</td><td>Card, some pesos, small dollar bills for tips</td></tr>"
  "<tr><td>Timing</td><td>Dec to Apr best weather, Sep and Oct riskiest</td></tr>"
  "<tr><td>Safety</td><td>Check travel.state.gov, use pre-booked transfers</td></tr></table>"
- "{{TIP|What to pack|Our <a href='/essentials/cancun-all-inclusive-packing-list/'>Cancun packing list</a> covers what the resort provides and what to bring.}}",
+ "{{TIP|What to pack|Our <a href='/essentials/cancun-all-inclusive-packing-list/'>Cancun packing list</a> covers what the resort provides and what to bring.}}" + VIATOR_CANCUN_PLAN,
  [("Is Cancun safe for tourists?","The resort areas of Quintana Roo have been listed at Level 2, exercise increased caution, by the US State Department in recent updates. Check travel.state.gov before booking and use common sense."),
   ("Should I exchange money before going to Cancun?","Not necessarily. Cards work in most places. Carry a little cash in pesos and small US bills for tips."),
   ("How far is the Cancun airport from the Hotel Zone?","Usually 20 to 30 minutes, depending on traffic and which resort you stay at."),
@@ -156,7 +156,7 @@ rich_page("guides/3-days-in-cancun-itinerary/index.html","https://wonderlocity.c
  "<tr><td>Day 2</td><td>Ferry to Isla Mujeres, golf cart, Playa Norte</td></tr>"
  "<tr><td>Day 3</td><td>Chichen Itza, cenote swim, lunch</td></tr></table>"
  "<p>For packing, see our <a href='/essentials/cancun-all-inclusive-packing-list/'>Cancun packing list</a>, and for the practical basics read <a href='/guides/things-to-know-before-going-to-cancun/'>10 things to know before going to Cancun</a>.</p>"
- "{{TIP|Need a custom plan?|Tell me your dates and who is traveling, and I will suggest a three-day plan that fits your pace and budget.}}",
+ "{{TIP|Need a custom plan?|Tell me your dates and who is traveling, and I will suggest a three-day plan that fits your pace and budget.}}" + VIATOR_CANCUN_DAYTRIPS,
  [("Is 3 days enough for Cancun?","Yes, for a first taste. Three days covers a beach day, Isla Mujeres and one big excursion like Chichen Itza. A week lets you add Tulum, Playa del Carmen and more rest."),
   ("How far is Chichen Itza from Cancun?","About two to two and a half hours each way by road, so plan on a full day. Most tours combine the ruins with a cenote and lunch."),
   ("How do I get to Isla Mujeres from Cancun?","By ferry. It is a short ride across the bay, and you can rent a golf cart on the island."),
