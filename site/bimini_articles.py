@@ -66,7 +66,7 @@ rich_page("guides/bimini-bahamas-cruise-port-guide/index.html","https://wonderlo
  "<li><strong>Do not swim from the docks.</strong> Use the marked beach areas.</li></ul>"
  "{{FIG|bm-dock-tug|A working supply ship and old dock pilings in grey light off North Bimini}}"
  "<h2>Is Bimini worth it?</h2>"
- "<p>Yes, if you want a relaxed beach day without crowds of shops, and you care about history or fishing. No, if you want waterslides and big attractions: for that, look at Perfect Day at CocoCay. Bimini is the opposite of a theme-park stop. It is simple, quiet and close to Florida, and on a clear day the water is as good as anywhere in the Bahamas.</p>",
+ "<p>Yes, if you want a relaxed beach day without crowds of shops, and you care about history or fishing. No, if you want waterslides and big attractions: for that, look at Perfect Day at CocoCay. Bimini is the opposite of a theme-park stop. It is simple, quiet and close to Florida, and on a clear day the water is as good as anywhere in the Bahamas.</p>" + VIATOR_BIMINI,
  [("Where is Bimini, Bahamas?","Bimini is the Bahamian island closest to the United States, about 50 miles east of Miami. It is made up of North Bimini and South Bimini, and the cruise pier is on North Bimini."),
   ("Which cruise lines stop in Bimini?","Carnival, Virgin Voyages, MSC, Holland America, Norwegian and Celebrity are among the lines that include Bimini on Caribbean and Bahamas itineraries, though schedules change by season."),
   ("Do you need a passport for Bimini?","US citizens on a closed-loop cruise can usually sail with a passport or a birth certificate and photo ID, but a passport is the safer choice, especially if you miss the ship and must fly home."),
