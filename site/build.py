@@ -334,6 +334,21 @@ def affiliate_panel(dest):
         '<a class="btn btn-green" href="/deals/">Browse tours and activities</a></div>'
         '<p class="disc">Wonderlocity earns a commission on some bookings at no extra cost to you. See our <a href="/disclosure/">affiliate disclosure</a>.</p></div>')
 
+VIATOR_NASSAU_URL = "https://www.viator.com/Nassau-tours/Port-Transfers/d420-g24-c4032?pid=P00338446&amp;mcid=42383&amp;medium=link&amp;campaign=nassau-article"
+
+def viator_panel(heading, text, url, label):
+    return ('<div class="panel"><h3>'+heading+'</h3><p>'+text+'</p>'
+        '<div class="links"><a class="btn btn-green" href="'+url+'" target="_blank" rel="sponsored nofollow noopener">'+label+'</a></div>'
+        '<p class="disc">This is an affiliate link. If you book through it, Wonderlocity earns a commission at no extra cost to you. See our <a href="/disclosure/">affiliate disclosure</a>.</p></div>')
+
+VIATOR_NASSAU_TOURS = viator_panel("Prefer a guided Nassau excursion?",
+    "If you would rather book a tour than walk, Viator lists popular Nassau shore excursions, from beach clubs and boat trips to island tours. Check the duration and the pickup point against your ship's all-aboard time before you book, and leave a comfortable buffer.",
+    VIATOR_NASSAU_URL, "See Nassau shore excursions on Viator")
+
+VIATOR_NASSAU_BEACH = viator_panel("Want a beach day with a bit more?",
+    "If Junkanoo Beach feels too simple, Viator lists half-day beach tours and boat trips from Nassau that handle the transport for you. Check the duration and pickup point against your ship's all-aboard time before you book.",
+    VIATOR_NASSAU_URL, "Browse Nassau beach and boat tours on Viator")
+
 def cruise_panel():
     return ('<div class="panel"><h3>Get this cruise priced for your dates</h3>'
         '<p>Cruise fares change daily, and the cheapest cabin is not always the best deal once you add taxes, fees, and extras. Tell me your dates, your group, and your budget, and I will compare the sailings for you.</p>'
@@ -524,6 +539,7 @@ disclosure_body = ('<p class="answer">Wonderlocity earns money through affiliate
  '<div class="prose">'
  '<p>In plain terms required by the US Federal Trade Commission: some links on this site are affiliate links. If you click one and book, Wonderlocity may earn a commission from the hotel, tour operator, insurer, or booking platform. You pay the same price you would pay going direct.</p>'
  '<p>Wonderlocity is also an affiliated travel advisor with the WorldVia Travel Network. When we plan and book a trip for you, we are paid a commission by the travel suppliers, again at no additional cost to you.</p>'
+ '<p>For example, links to tours and excursions on Viator, a Tripadvisor company, are affiliate links. We mark them as sponsored links, and they are always labelled on the page.</p>'
  '<p>We only recommend destinations, resorts, and tools we believe are a genuine fit. Commissions never change the advice. Prices and price ranges shown on this site are estimates for planning and can change at any time.</p>'
  '</div>')
 simple_page("disclosure","Affiliate Disclosure | Wonderlocity","How Wonderlocity earns through affiliate links and travel commissions, at no extra cost to you. Our FTC affiliate disclosure.","Affiliate disclosure","wl-disc-hero",disclosure_body)
