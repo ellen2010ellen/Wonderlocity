@@ -104,7 +104,7 @@ rich_page("guides/cancun-vs-playa-del-carmen-vs-tulum/index.html","https://wonde
  "<li><strong>From Tulum:</strong> the ruins, Gran Cenote and Dos Ojos, and the lagoon at Sian Ka'an.</li></ul>"
  "<h2>The bottom line</h2>"
  "<p>If you want value and ease, book Cancun. If you want a town you can walk around, book Playa del Carmen. If you want the look and the history, book Tulum, and plan for a longer transfer and a higher price.</p>"
- "{{TIP|Not sure yet?|Send me your dates and who is traveling and I will price one resort in each area so you can see the real difference.}}",
+ "{{TIP|Not sure yet?|Send me your dates and who is traveling and I will price one resort in each area so you can see the real difference.}}" + VIATOR_CANCUN_PLAN,
  [("Is Playa del Carmen or Tulum better?","Playa del Carmen is better for a walkable town, restaurants, bars and family resorts. Tulum is better for ruins, cenotes and a quieter, boutique feel, usually at a higher price."),
   ("Is Cancun or Playa del Carmen cheaper?","They are close, but Cancun has slightly more budget resorts. Playa del Carmen can be a little higher for similar quality."),
   ("How long is the drive from Cancun airport to Tulum?","About 90 minutes, versus about 45 minutes to Playa del Carmen and 20 to 30 minutes to the Cancun Hotel Zone."),
