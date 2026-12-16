@@ -342,6 +342,11 @@ def viator_panel(heading, text, url, label):
         '<div class="links"><a class="btn btn-green" href="'+url+'" target="_blank" rel="sponsored nofollow noopener">'+label+'</a></div>'
         '<p class="disc">This is an affiliate link. If you book through it, Wonderlocity earns a commission at no extra cost to you. See our <a href="/disclosure/">affiliate disclosure</a>.</p></div>')
 
+VIATOR_BIMINI_URL = "https://www.viator.com/searchResults/all?text=bimini&amp;pid=P00338446&amp;mcid=42383&amp;medium=link&amp;campaign=bimini-article"
+VIATOR_BIMINI = viator_panel("Looking for tours around Bimini?",
+    "Viator lists tours and day trips that mention Bimini. Some of them leave from Florida and are not meant for cruise passengers, so read the departure point, the duration and the included stops before you book. If you are on a cruise, always leave a comfortable buffer before your ship's all-aboard time.",
+    VIATOR_BIMINI_URL, "Search Bimini tours on Viator")
+
 VIATOR_NASSAU_TOURS = viator_panel("Prefer a guided Nassau excursion?",
     "If you would rather book a tour than walk, Viator lists popular Nassau shore excursions, from beach clubs and boat trips to island tours. Check the duration and the pickup point against your ship's all-aboard time before you book, and leave a comfortable buffer.",
     VIATOR_NASSAU_URL, "See Nassau shore excursions on Viator")
